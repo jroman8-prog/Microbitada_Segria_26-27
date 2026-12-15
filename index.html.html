@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microbitada: Missió salvem els fruiters del Segrià · Mentoria 4.0</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts Google: Fredoka (engrescadora 10-12 anys) i Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-emerald-50 via-lime-50/70 to-amber-50/70 text-slate-800 flex flex-col">
+
+    <!-- CONTENIDOR DE NOTIFICACIONS (TOASTS) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- FINESTRA MODAL REUTILITZABLE -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-emerald-200 p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="modal-title" class="font-display font-bold text-lg text-slate-900 flex items-center gap-2"></h3>
+                <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- CAPÇALERA PRINCIPAL -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-emerald-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('view-landing')">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-500 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Mentoria 4.0 · Segrià</span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800">6è Primària · 60 min</span>
+                    </div>
+                    <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+                        Microbitada: Missió salvem els fruiters del Segrià
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Controls de sessió activa -->
+            <div id="user-session-controls" class="hidden items-center gap-3">
+                <div class="text-right hidden sm:block">
+                    <div id="session-role-label" class="text-xs font-extrabold text-emerald-700"></div>
+                    <div id="session-user-detail" class="text-[11px] text-slate-500"></div>
+                </div>
+                <button onclick="switchView('view-landing')" class="px-3.5 py-2 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 font-bold text-xs transition flex items-center gap-1.5 border border-slate-200">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Sortir</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTINGUT PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: PORTADA AMB ELS 3 NIVELLS D'ACCÉS + MAPA DEL SEGRIÀ       -->
+        <!-- ================================================================= -->
+        <section id="view-landing" class="space-y-8">
+            <!-- Hero Banner juvenil -->
+            <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-lime-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="max-w-3xl space-y-3 relative z-10">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold">
+                        <span>🍑🍐 Emergència Agrícola al Segrià</span>
+                        <span>·</span>
+                        <span>4 Reptes · 60 Minuts</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold leading-tight">
+                        Programa la teva micro:bit i salva les collites de fruita dolça de la comarca!
+                    </h2>
+                    <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+                        Cada equip té el seu propi <strong>canal de ràdio exclusiu</strong> connectat a una <strong>placa autocorrectora</strong>. Supera els 4 episodis, desbloqueja els codis secrets de 3 números i aconsegueix les 4 insígnies d'enginyer/a del Segrià!
+                    </p>
+                </div>
+            </div>
+
+            <!-- ELS 3 NIVELLS D'ACCÉS -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- NIVELL 1: ALUMNAT (100% RGPD - SENSE DADES PERSONALS) -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-md hover:shadow-lg transition flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="gamepad-2" class="w-7 h-7"></i>
+                            </div>
+                            <span id="student-radio-preview" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-mono text-xs font-extrabold">
+                                Canal Ràdio: 11
+                            </span>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Accés Alumnat</h2>
+                            <p class="text-xs text-slate-500 mt-1">Sense registre ni dades personals (100% RGPD). Introdueix el codi de la classe i tria el teu equip.</p>
+                        </div>
+                        <div class="space-y-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Codi de l'Esdeveniment *</label>
+                                <input type="text" id="student-event-code" value="SEGRIA26" placeholder="Ex: SEGRIA26" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-emerald-200 font-mono font-bold uppercase text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Número d'Equip (Placa Autocorrectora) *</label>
+                                <select id="student-group-select" onchange="updateSelectedGroupPreview()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none">
+                                    <option value="1">Equip 1 → Canal Ràdio 11</option>
+                                    <option value="2">Equip 2 → Canal Ràdio 12</option>
+                                    <option value="3">Equip 3 → Canal Ràdio 13</option>
+                                    <option value="4">Equip 4 → Canal Ràdio 14</option>
+                                    <option value="5">Equip 5 → Canal Ràdio 15</option>
+                                    <option value="6">Equip 6 → Canal Ràdio 16</option>
+                                    <option value="7">Equip 7 → Canal Ràdio 17</option>
+                                    <option value="8">Equip 8 → Canal Ràdio 18</option>
+                                    <option value="9">Equip 9 → Canal Ràdio 19</option>
+                                    <option value="10">Equip 10 → Canal Ràdio 20</option>
+                                    <option value="11">Equip 11 → Canal Ràdio 21</option>
+                                    <option value="12">Equip 12 → Canal Ràdio 22</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nom d'Equip / Àlies (Opcional, sense noms reals)</label>
+                                <input type="text" id="student-team-alias" placeholder="Ex: Els Presseguers" class="w-full px-3.5 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="loginStudent()" class="mt-6 w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display font-bold text-base rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                        <span>Començar la Missió!</span>
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- NIVELL 2: DOCENT -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-blue-200 shadow-md hover:shadow-lg transition flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Perfil Docent</h2>
+                            <p class="text-xs text-slate-500 mt-1">Accedeix amb el teu usuari docent per gestionar <strong>només els teus esdeveniments</strong> i seguir el progrés en directe.</p>
+                        </div>
+                        <div class="space-y-2.5 pt-1">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Usuari / Nom Docent *</label>
+                                <input type="text" id="teacher-login-name" value="Marta Puig" placeholder="Ex: Marta Puig" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Contrasenya Personal *</label>
+                                <input type="password" id="teacher-pass" value="docent2026" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                <span class="text-[11px] text-slate-400">Demo: <strong>Marta Puig</strong> / <code class="bg-slate-100 px-1 rounded">docent2026</code></span>
+                            </div>
+                            <label class="flex items-start gap-2 pt-1 cursor-pointer select-none">
+                                <input type="checkbox" id="teacher-rgpd-check" checked class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0">
+                                <span class="text-[11px] leading-snug text-slate-500">
+                                    Accepto que el meu nom/àlies s'utilitzi únicament per gestionar els meus esdeveniments de la <strong>Mentoria 4.0 del Segrià</strong> (RGPD).
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mt-5 space-y-2">
+                        <button onclick="loginTeacher()" class="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow transition flex items-center justify-center gap-2">
+                            <span>Panell Docent</span>
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openTeacherRegisterModal()" class="w-full py-2 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 transition flex items-center justify-center gap-1.5">
+                            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                            <span>Nou docent? Sol·licita / Crea el teu accés</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NIVELL 3: ADMINISTRADOR 4.0 -->
+                <div class="bg-white rounded-3xl p-6 border-2 border-purple-200 shadow-md hover:shadow-lg transition flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                            <i data-lucide="shield" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Administrador 4.0</h2>
+                            <p class="text-xs text-slate-500 mt-1">Coordinació comarcal del Segrià: visió global d'esdeveniments, gestió de docents i edició dels 4 reptes.</p>
+                        </div>
+                        <div class="space-y-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Clau d'Administració *</label>
+                                <input type="password" id="admin-pass" value="adminsegria" class="w-full px-3.5 py-2.5 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                                <span class="text-[11px] text-slate-400">Clau demo: <code class="bg-slate-100 px-1 rounded">adminsegria</code></span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="loginAdmin()" class="mt-6 w-full py-3 px-4 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-2xl shadow transition flex items-center justify-center gap-2">
+                        <span>Gestió Comarcal</span>
+                        <i data-lucide="settings" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- MAPA INTERACTIU DE LA COMARCA DEL SEGRIÀ -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Mapa en Viu de la Microbitada al Segrià</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Fes clic sobre qualsevol municipi per veure el centre educatiu participant.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                        <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> En curs ara</span>
+                        <span class="flex items-center gap-1.5 text-blue-700"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> Programats</span>
+                        <span class="flex items-center gap-1.5 text-purple-700"><span class="w-3 h-3 rounded-full bg-purple-600 inline-block"></span> Realitzats</span>
+                    </div>
+                </div>
+                <div id="landing-comarca-map"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: AVENTURA DE L'ALUMNAT (4 REPTES + INSÍGNIES + TEMPS)     -->
+        <!-- ================================================================= -->
+        <section id="view-student" class="hidden space-y-6">
+            <!-- Barra superior d'estat de l'equip i compte enrere 90 min -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span id="student-team-badge" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs"></span>
+                    <h2 id="student-event-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1"></h2>
+                </div>
+                <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow">
+                    <i data-lucide="timer" class="w-5 h-5 text-amber-400"></i>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Temps Restant (60 min)</div>
+                        <div id="mission-timer" class="font-mono text-xl font-extrabold text-amber-300">60:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de progrés i Vitrina d'Insígnies -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-700">Progrés de la Missió</span>
+                    <span id="student-progress-text" class="text-emerald-700">0 de 4 reptes completats (0%)</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="student-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
+                </div>
+                <div>
+                    <div class="text-xs font-bold text-slate-500 mb-2">Vitrina d'Insígnies de l'Equip:</div>
+                    <div id="student-badges-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                </div>
+            </div>
+
+            <!-- Banner de Missió Completada -->
+            <div id="mission-completed-banner" class="hidden bg-gradient-to-r from-amber-400 via-yellow-400 to-lime-400 rounded-3xl p-6 text-slate-900 shadow-lg border-2 border-amber-500">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-white/90 flex items-center justify-center text-amber-600 shrink-0 shadow">
+                        <i data-lucide="trophy" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-2xl font-bold">Enhorabona! Heu salvat els fruiters del Segrià!</h3>
+                        <p class="text-sm font-medium mt-1">Heu superat els 4 reptes amb la vostra micro:bit i heu aconseguit totes les insígnies de la Mentoria 4.0!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Llista dels 4 Reptes -->
+            <div id="challenges-list" class="space-y-5"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: PANELL DOCENT (ELS SEUS ESDEVENIMENTS + GRÀFIC + CODIS)   -->
+        <!-- ================================================================= -->
+        <section id="view-teacher" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-slate-900">Panell Docent · Els Meus Esdeveniments</h2>
+                    <p class="text-xs text-slate-500">Crea esdeveniments per a la teva aula, prepara les plaques autocorrectores i segueix l'avenç en directe.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openControlBoardModal()" class="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Codi Plaques Autocorrectores</span>
+                    </button>
+                    <button onclick="openSolutionsModal()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        <span>Solucionari dels 4 Reptes</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Formulari per generar nou esdeveniment -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 h-fit">
+                    <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5 text-blue-600"></i>
+                        <span>Nou Esdeveniment d'Aula</span>
+                    </h3>
+                    <form onsubmit="handleCreateEvent(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nom del Centre Educatiu *</label>
+                            <input type="text" id="ev-school" required placeholder="Ex: Escola Parc del Saladar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Municipi (Segrià) *</label>
+                                <input type="text" id="ev-town" required placeholder="Ex: Alcarràs" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Curs *</label>
+                                <input type="text" id="ev-grade" value="6è Primària" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Núm. Alumnes *</label>
+                                <input type="number" id="ev-students" value="25" min="1" max="150" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Data *</label>
+                                <input type="date" id="ev-date" value="2026-12-11" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <input type="hidden" id="ev-teacher-name">
+                        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl text-xs shadow transition">
+                            Generar Codi d'Accés Únic
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Monitor en temps real dels seus esdeveniments -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex-1">
+                            <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Els teus esdeveniments creats:</label>
+                            <select id="teacher-event-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm text-slate-800"></select>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 px-4 py-2 rounded-2xl text-center shrink-0">
+                            <div class="text-[10px] font-bold uppercase text-blue-600">Codi per a l'Alumnat</div>
+                            <div id="teacher-active-code" class="font-mono text-xl font-extrabold text-blue-950 tracking-wider">------</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p id="teacher-event-meta" class="text-xs text-slate-600"></p>
+                        <button onclick="simulateStudentProgress()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
+                            <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span>Simular avenç d'un equip</span>
+                        </button>
+                    </div>
+
+                    <div id="teacher-live-chart" class="bg-slate-50 rounded-2xl p-4 border border-slate-200"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: PANELL ADMINISTRADOR 4.0 (VISIÓ COMARCAL GLOBAL)         -->
+        <!-- ================================================================= -->
+        <section id="view-admin" class="hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-display text-2xl font-bold text-slate-900">Administració Comarcal · Mentoria 4.0 del Segrià</h2>
+                    <p class="text-xs text-slate-500">Control global de tots els esdeveniments de la comarca, docents autoritzats i reptes.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openControlBoardModal()" class="px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow transition flex items-center gap-1.5">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Plaques Autocorrectores</span>
+                    </button>
+                    <button onclick="openSolutionsModal()" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                        <span>Solucionaris</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pestanyes Administrador -->
+            <div class="flex flex-wrap border-b border-slate-200 gap-4">
+                <button onclick="switchAdminTab('events')" id="tab-admin-events" class="pb-3 text-sm font-bold border-b-2 border-purple-600 text-purple-700 transition">
+                    Tots els Esdeveniments (Actius, Passats, Futurs)
+                </button>
+                <button onclick="switchAdminTab('teachers')" id="tab-admin-teachers" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+                    Gestió de Docents (Usuaris i Contrasenyes)
+                </button>
+                <button onclick="switchAdminTab('challenges')" id="tab-admin-challenges" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
+                    Gestió d'Activitats i Reptes (4 Reptes)
+                </button>
+            </div>
+
+            <!-- SUBVISTA ADMIN A: TOTS ELS ESDEVENIMENTS + MAPA -->
+            <div id="admin-panel-events" class="space-y-6">
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-sm text-slate-800 mb-3">Mapa Comarcal d'Esdeveniments</h3>
+                    <div id="admin-comarca-map"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="filterAdminEvents('all')" id="filter-btn-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white">Tots</button>
+                    <button onclick="filterAdminEvents('active')" id="filter-btn-active" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">En Curs Ara</button>
+                    <button onclick="filterAdminEvents('future')" id="filter-btn-future" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Programats (Futur)</button>
+                    <button onclick="filterAdminEvents('past')" id="filter-btn-past" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Finalitzats (Anteriors)</button>
+                </div>
+
+                <div id="admin-events-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Monitor en directe de l'esdeveniment seleccionat per l'Admin -->
+                <div id="admin-live-inspector" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 id="admin-inspector-title" class="font-bold text-slate-900">Detall en temps real</h3>
+                        <span id="admin-inspector-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800"></span>
+                    </div>
+                    <div id="admin-live-chart" class="bg-slate-50 rounded-2xl p-4 border border-slate-200"></div>
+                </div>
+            </div>
+
+            <!-- SUBVISTA ADMIN B: GESTIÓ DE DOCENTS -->
+            <div id="admin-panel-teachers" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 h-fit">
+                        <h3 class="font-bold text-slate-900 text-lg flex items-center gap-2">
+                            <i data-lucide="user-plus" class="w-5 h-5 text-purple-600"></i>
+                            <span>Donar d'Alta Nou Docent</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Crea credencials personals per als docents que s'hagin inscrit via formulari o sol·licitud.</p>
+                        <form onsubmit="handleAdminCreateTeacher(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nom i Cognoms (Usuari) *</label>
+                                <input type="text" id="new-teacher-name" required placeholder="Ex: Laura Rovira" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Centre Educatiu *</label>
+                                <input type="text" id="new-teacher-school" required placeholder="Ex: Escola Alba" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Contrasenya Assignada *</label>
+                                <input type="text" id="new-teacher-pass" required placeholder="Ex: segria2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm">
+                            </div>
+                            <button type="submit" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl text-xs shadow transition">
+                                Crear Usuari Docent
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg">Docents Registrats a la Plataforma</h3>
+                                <p class="text-xs text-slate-500">Cada docent només visualitza els esdeveniments associats al seu usuari.</p>
+                            </div>
+                            <button onclick="openGoogleFormConfigModal()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span>Configurar Enllaç Google Forms</span>
+                            </button>
+                        </div>
+                        <div id="admin-teachers-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBVISTA ADMIN C: GESTIÓ DE REPTES -->
+            <div id="admin-panel-challenges" class="hidden space-y-4">
+                <div id="admin-challenges-editor" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PEU DE PÀGINA AMB LLICÈNCIA CREATIVE COMMONS BY-NC-SA 4.0 -->
+    <footer class="bg-white/95 border-t-2 border-emerald-200 mt-12 py-7">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-600">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-slate-900 text-sm">Mentoria 4.0 del Segrià</span>
+                    <span>·</span>
+                    <span>Microbitada: Missió salvem els fruiters del Segrià (6è Primària)</span>
+                </div>
+                <div class="flex items-center gap-2 text-emerald-700 font-semibold">
+                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                    <span>Plataforma sense recollida de dades personals de l'alumnat (Compliment RGPD)</span>
+                </div>
+            </div>
+
+            <!-- Bloc Llicència Creative Commons BY-NC-SA 4.0 -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-1 bg-slate-900 text-white px-2.5 py-1.5 rounded-xl font-mono text-xs font-extrabold tracking-tight shrink-0" title="Creative Commons BY-NC-SA 4.0">
+                        <span>CC</span>
+                        <span class="text-amber-300">BY-NC-SA</span>
+                        <span class="text-slate-400">4.0</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Aquesta obra està subjecta a una llicència de <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 underline hover:text-emerald-800">Reconeixement - No Comercial - Compartir Igual 4.0 Internacional de Creative Commons (CC BY-NC-SA 4.0)</a>.
+                        Es permet <strong>compartir, adaptar i editar</strong> lliurement aquest recurs educatiu sempre que s'anomeni la font original (<strong>Mentoria 4.0 del Segrià</strong>), es comparteixi amb la mateixa llicència i <strong>no se'n faci cap ús comercial ni es monetitzi</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÒGICA DE L'APLICACIÓ (JAVASCRIPT)                                    -->
+    <!-- ===================================================================== -->
+    <script>
+        let googleFormRegistrationUrl = "https://docs.google.com/forms/";
+
+        let registeredTeachers = [
+            { id: "t-1", name: "Marta Puig", school: "Escola Joc de la Bola (Lleida)", password: "docent2026", active: true },
+            { id: "t-2", name: "Jordi Soler", school: "Escola Francesc Feliu (Aitona)", password: "docent2026", active: true },
+            { id: "t-3", name: "Anna Vila", school: "Escola Ramon Perelló (Torres de Segre)", password: "docent2026", active: true },
+            { id: "t-4", name: "Pau Roca", school: "Escola La Coma (Torrefarrera)", password: "docent2026", active: true }
+        ];
+
+        const SEGRIA_COORDINATES = {
+            "Lleida": { x: 245, y: 185 },
+            "Aitona": { x: 115, y: 270 },
+            "Torres de Segre": { x: 185, y: 235 },
+            "Torrefarrera": { x: 240, y: 130 },
+            "Alcarràs": { x: 180, y: 205 },
+            "Almacelles": { x: 135, y: 110 },
+            "Alpicat": { x: 205, y: 155 },
+            "Seròs": { x: 100, y: 295 },
+            "Rosselló": { x: 245, y: 110 },
+            "Corbins": { x: 275, y: 145 }
+        };
+
+        let challengesData = [
+            {
+                id: 1,
+                episode: "EPISODI 1 · EL TALLAFOCS DE COMUNICACIONS",
+                title: "Restablir el Canal Segur del Segrià",
+                badgeName: "Operador/a de Ràdio",
+                badgeIcon: "radio",
+                story: "Els sensors meteorològics dels presseguers d'Aitona i Torres de Segre han quedat bloquejats! Per activar el canal segur del vostre equip i despertar la placa autocorrectora, heu d'enviar un codi de verificació combinant polsadors i enviant un valor numèric calculat per ràdio.",
+                task: "Configura la micro:bit al <strong>Grup de Ràdio {CHANNEL}</strong>. Quan premis <strong>A+B alhora</strong>, mostra una icona de verificació i envia per ràdio el número <strong>{EXPECTED_1}</strong> (resultat de multiplicar el vostre número d'equip × 10 + 5).",
+                hint: "Utilitza el bloc «en prémer els botons A+B» dins d'Entrada, i «ràdio envia número» dins de Ràdio.",
+                unlockCode: "418",
+                makecodeUrl: "https://makecode.microbit.org/S00568-46594-63163-53648",
+                solutionBlocks: "Al iniciar:\n  ràdio estableix el grup {CHANNEL}\n\nEn prémer els botons A+B:\n  mostra icona (Tic)\n  ràdio envia número ({EXPECTED_1})"
+            },
+            {
+                id: 2,
+                episode: "EPISODI 2 · L'ONADA DE CALOR SOBTADA",
+                title: "Sensor Intel·ligent de Temperatura i Llum",
+                badgeName: "Guardià/na Tèrmic",
+                badgeIcon: "thermometer-sun",
+                story: "S'acosta un pic de calor i radiació solar intensa que pot cremar les flors dels fruiters! La placa de control necessita comprovar directament amb els sensors reals de la micro:bit si es compleixen les dues condicions de risc alhora abans d'obrir els tendals protectors.",
+                task: "Programa la micro:bit perquè, en prémer el botó <strong>B</strong>, comprovi si la <strong>temperatura > 25 °C I el nivell de llum > 150</strong>. Si es compleixen totes dues condicions alhora, envia la cadena <strong>\"ALERTA_CALOR\"</strong> pel <strong>Grup {CHANNEL}</strong> i mostra <strong>\"OK\"</strong> a la pantalla.",
+                hint: "A Lògica trobaràs el bloc «... i ...» per comprovar els dos sensors alhora. Si a l'aula fa fresca o hi ha poca llum, <strong>escalfa el processador de la micro:bit amb les mans o l'alè</strong> i <strong>apropa la placa a la finestra o il·lumina-la amb una petita llanterna</strong>!",
+                unlockCode: "739",
+                makecodeUrl: "https://makecode.microbit.org/S25966-41181-84077-02834",
+                solutionBlocks: "En prémer el botó B:\n  si (temperatura > 25 I nivell de llum > 150) llavors:\n    ràdio envia cadena \"ALERTA_CALOR\"\n    mostra cadena \"OK\""
+            },
+            {
+                id: 3,
+                episode: "EPISODI 3 · LA COMPORTA DEL CANAL D'URGELL",
+                title: "Càlcul Exacte de Reg per Degoteig",
+                badgeName: "Enginyer/a Hidràulic",
+                badgeIcon: "droplets",
+                story: "Els tendals ja protegeixen els arbres, però la terra s'està assecant! Hem d'obrir la comporta del Canal d'Urgell amb el cabal exacte: ni massa poca aigua ni inundar els camps.",
+                task: "Crea una variable <strong>litres</strong> que comenci a <strong>0</strong>. Cada vegada que <strong>sacsegis</strong> la micro:bit suma <strong>25 litres</strong>, i si premis <strong>A</strong> en resta <strong>5 litres</strong>. Quan tinguis exactament <strong>70 litres</strong>, prem <strong>A+B</strong> per enviar el valor de la variable <strong>litres</strong> per ràdio (Grup {CHANNEL}).",
+                hint: "25 + 25 + 25 - 5 = 70! Recorda mostrar el valor de «litres» a la pantalla LED per no perdre el compte.",
+                unlockCode: "952",
+                makecodeUrl: "https://makecode.microbit.org/S18690-05025-14532-16669",
+                solutionBlocks: "Al iniciar:\n  estableix litres a 0\n\nEn sacsejar:\n  canvia litres per 25\n  mostra número litres\n\nEn prémer A:\n  canvia litres per -5\n  mostra número litres\n\nEn prémer A+B:\n  ràdio envia número litres"
+            },
+            {
+                id: 4,
+                episode: "EPISODI 4 · EL RESCAT DEL DRON POL·LINITZADOR",
+                title: "Navegació per Brúixola al Riu Segre",
+                badgeName: "Pilot del Segrià",
+                badgeIcon: "compass",
+                story: "Missió final! Un dron pol·linitzador s'ha desorientat prop de l'Aiguabarreig del Segre i necessita el rumb exacte cap al Sud-Est (entre <strong>120° i 150°</strong>) per tornar a la base amb les mostres de pol·len.",
+                task: "Gira la micro:bit fins que l'<strong>orientació de la brúixola</strong> estigui entre <strong>120° i 150°</strong>. En prémer <strong>A+B</strong>, si l'angle és correcte, envia la cadena <strong>\"MISSIÓ_COMPLETA\"</strong> pel <strong>Grup {CHANNEL}</strong> i celebra-ho amb una melodia!",
+                hint: "Comprova que «orientació de la brúixola >= 120» I «orientació de la brúixola <= 150».",
+                unlockCode: "100",
+                makecodeUrl: "https://makecode.microbit.org/S71099-06325-65305-04338",
+                solutionBlocks: "En prémer A+B:\n  si (orientació de la brúixola >= 120 I orientació de la brúixola <= 150) llavors:\n    ràdio envia cadena \"MISSIÓ_COMPLETA\"\n    reprodueix melodia"
+            }
+        ];
+
+        const CONTROL_BOARD_MAKECODE_URL = "https://makecode.microbit.org/S49298-07090-74791-44442";
+
+        let eventsData = [
+            {
+                id: "ev-1",
+                code: "SEGRIA26",
+                school: "Escola Joc de la Bola",
+                town: "Lleida",
+                teacher: "Marta Puig",
+                grade: "6è Primària",
+                studentsCount: 26,
+                date: "2026-12-11",
+                status: "active",
+                teamsProgress: [
+                    { name: "Equip 1 · Presseguers", groupNum: 1, stage: 4, updatedAt: "Fa 1 min" },
+                    { name: "Equip 2 · Pereres Lleida", groupNum: 2, stage: 3, updatedAt: "Fa 2 min" },
+                    { name: "Equip 3 · Canal d'Urgell", groupNum: 3, stage: 2, updatedAt: "Fa 4 min" },
+                    { name: "Equip 4 · Aiguabarreig", groupNum: 4, stage: 2, updatedAt: "Fa 5 min" },
+                    { name: "Equip 5 · Horta Verda", groupNum: 5, stage: 1, updatedAt: "Fa 8 min" }
+                ]
+            },
+            {
+                id: "ev-2",
+                code: "AITONA26",
+                school: "Escola Francesc Feliu",
+                town: "Aitona",
+                teacher: "Jordi Soler",
+                grade: "6è Primària",
+                studentsCount: 24,
+                date: "2026-12-11",
+                status: "active",
+                teamsProgress: [
+                    { name: "Equip 1 · Floració", groupNum: 1, stage: 3, updatedAt: "Fa 1 min" },
+                    { name: "Equip 2 · Segre Sud", groupNum: 2, stage: 3, updatedAt: "Fa 3 min" },
+                    { name: "Equip 3 · Fruiters", groupNum: 3, stage: 1, updatedAt: "Fa 6 min" }
+                ]
+            },
+            {
+                id: "ev-3",
+                code: "TORRES27",
+                school: "Escola Ramon Perelló",
+                town: "Torres de Segre",
+                teacher: "Anna Vila",
+                grade: "6è Primària",
+                studentsCount: 22,
+                date: "2026-12-18",
+                status: "future",
+                teamsProgress: []
+            },
+            {
+                id: "ev-4",
+                code: "TORREF25",
+                school: "Escola La Coma",
+                town: "Torrefarrera",
+                teacher: "Pau Roca",
+                grade: "6è Primària",
+                studentsCount: 28,
+                date: "2026-11-20",
+                status: "past",
+                teamsProgress: [
+                    { name: "Equip 1", groupNum: 1, stage: 4, updatedAt: "Completat" },
+                    { name: "Equip 2", groupNum: 2, stage: 4, updatedAt: "Completat" },
+                    { name: "Equip 3", groupNum: 3, stage: 4, updatedAt: "Completat" },
+                    { name: "Equip 4", groupNum: 4, stage: 3, updatedAt: "Finalitzat" }
+                ]
+            }
+        ];
+
+        let currentUser = null;
+        let selectedTeacherEventId = null;
+        let selectedAdminEventId = "ev-1";
+        let currentAdminFilter = "all";
+        let timerInterval = null;
+        let remainingSeconds = 60 * 60;
+
+        function switchView(viewId) {
+            ['view-landing', 'view-student', 'view-teacher', 'view-admin'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById(viewId);
+            if (target) target.classList.remove('hidden');
+
+            const sessionControls = document.getElementById('user-session-controls');
+            if (viewId === 'view-landing') {
+                sessionControls.classList.add('hidden');
+                sessionControls.classList.remove('flex');
+                stopTimer();
+                renderComarcaMap('landing-comarca-map');
+            } else {
+                sessionControls.classList.remove('hidden');
+                sessionControls.classList.add('flex');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshIcons();
+        }
+
+        function refreshIcons() {
+            if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+        }
+
+        function renderComarcaMap(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const markersSvg = eventsData.map(ev => {
+                const coords = SEGRIA_COORDINATES[ev.town] || { x: 220, y: 190 };
+                let fill = "#2563eb";
+                let pulse = "";
+                if (ev.status === "active") {
+                    fill = "#10b981";
+                    pulse = `<circle cx="${coords.x}" cy="${coords.y}" r="13" fill="#10b981" opacity="0.35">
+                                <animate attributeName="r" from="7" to="17" dur="1.6s" repeatCount="indefinite"/>
+                                <animate attributeName="opacity" from="0.6" to="0" dur="1.6s" repeatCount="indefinite"/>
+                             </circle>`;
+                } else if (ev.status === "past") {
+                    fill = "#9333ea";
+                }
+                return `
+                    <g class="cursor-pointer" onclick="showToast('${ev.school} (${ev.town}) · Codi: ${ev.code}', 'info')">
+                        ${pulse}
+                        <circle cx="${coords.x}" cy="${coords.y}" r="6.5" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
+                        <text x="${coords.x}" y="${coords.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${ev.town}</text>
+                    </g>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 420 350" class="w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-emerald-50 via-lime-50 to-sky-50 border border-emerald-200">
+                    <path d="M 110,60 L 260,55 L 325,130 L 305,230 L 210,295 L 115,325 L 70,285 L 95,180 Z"
+                          fill="#dcfce7" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M 295,65 Q 255,155 235,195 T 95,315"
+                          fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+                    <text x="275" y="102" font-size="9" font-weight="700" fill="#0284c7" transform="rotate(52 275,102)">Riu Segre</text>
+                    <path d="M 315,155 Q 260,210 195,275"
+                          fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="5,4"/>
+                    ${markersSvg}
+                </svg>
+            `;
+        }
+
+        function updateSelectedGroupPreview() {
+            const selectEl = document.getElementById('student-group-select');
+            const badge = document.getElementById('student-radio-preview');
+            if (!selectEl || !badge) return;
+            const groupNum = parseInt(selectEl.value, 10) || 1;
+            badge.textContent = `Canal Ràdio: ${10 + groupNum}`;
+        }
+
+        function loginStudent() {
+            const codeEl = document.getElementById('student-event-code');
+            const groupEl = document.getElementById('student-group-select');
+            const aliasEl = document.getElementById('student-team-alias');
+            const code = codeEl ? codeEl.value.trim().toUpperCase() : "";
+            const groupNum = groupEl ? (parseInt(groupEl.value, 10) || 1) : 1;
+            const alias = aliasEl ? aliasEl.value.trim() : "";
+
+            if (!code) {
+                showToast("Introdueix el codi d'esdeveniment que t'ha donat el/la mestre/a.", "error");
+                return;
+            }
+
+            const event = eventsData.find(ev => ev.code.toUpperCase() === code);
+            if (!event) {
+                showToast("Aquest codi d'esdeveniment no existeix. Revisa'l amb el/la docent.", "error");
+                return;
+            }
+
+            const radioChannel = 10 + groupNum;
+            const teamName = alias ? `Equip ${groupNum} · ${alias}` : `Equip ${groupNum}`;
+
+            let existingTeam = event.teamsProgress.find(t => t.groupNum === groupNum);
+            if (!existingTeam) {
+                existingTeam = { name: teamName, groupNum, stage: 1, updatedAt: "Ara mateix" };
+                event.teamsProgress.push(existingTeam);
+            } else {
+                existingTeam.name = teamName;
+            }
+
+            currentUser = {
+                role: 'student',
+                eventId: event.id,
+                teamName,
+                groupNum,
+                radioChannel,
+                unlockedUpTo: existingTeam.stage
+            };
+
+            document.getElementById('session-role-label').textContent = `${teamName} · Canal ${radioChannel}`;
+            document.getElementById('session-user-detail').textContent = `${event.school} (${event.town})`;
+            document.getElementById('student-event-title').textContent = `${event.school} · ${event.town}`;
+            document.getElementById('student-team-badge').textContent = `${teamName} · Grup Ràdio ${radioChannel}`;
+
+            remainingSeconds = 60 * 60;
+            startTimer();
+            renderStudentChallenges();
+            switchView('view-student');
+            showToast(`Benvinguts ${teamName}! Connectats al Grup de Ràdio ${radioChannel}.`, "success");
+        }
+
+        function startTimer() {
+            stopTimer();
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+            const secs = (remainingSeconds % 60).toString().padStart(2, '0');
+            const el = document.getElementById('mission-timer');
+            if (el) el.textContent = `${mins}:${secs}`;
+        }
+
+        function formatChallengeText(text, groupNum, radioChannel) {
+            const expected1 = groupNum * 10 + 5;
+            return text
+                .replaceAll('{CHANNEL}', radioChannel)
+                .replaceAll('{EXPECTED_1}', expected1);
+        }
+
+        function renderStudentChallenges() {
+            if (!currentUser || currentUser.role !== 'student') return;
+            const event = eventsData.find(e => e.id === currentUser.eventId);
+            const team = event?.teamsProgress.find(t => t.groupNum === currentUser.groupNum);
+            const unlockedUpTo = team ? team.stage : currentUser.unlockedUpTo;
+            const allCompleted = unlockedUpTo > challengesData.length;
+
+            const badgesContainer = document.getElementById('student-badges-bar');
+            if (badgesContainer) {
+                badgesContainer.innerHTML = challengesData.map(ch => {
+                    const earned = unlockedUpTo > ch.id;
+                    return `
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-2xl border transition ${earned ? 'bg-amber-50 border-amber-300 text-amber-900 shadow-sm' : 'bg-slate-50 border-slate-200 text-slate-400 opacity-65'}">
+                            <div class="w-7 h-7 rounded-xl flex items-center justify-center ${earned ? 'bg-amber-400 text-slate-900' : 'bg-slate-200 text-slate-500'}">
+                                <i data-lucide="${ch.badgeIcon}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-xs font-bold leading-tight">${ch.badgeName}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const completedCount = Math.min(unlockedUpTo - 1, challengesData.length);
+            const percent = Math.round((completedCount / challengesData.length) * 100);
+            document.getElementById('student-progress-bar').style.width = `${percent}%`;
+            document.getElementById('student-progress-text').textContent = `${completedCount} de ${challengesData.length} reptes completats (${percent}%)`;
+
+            const victoryBanner = document.getElementById('mission-completed-banner');
+            if (allCompleted) {
+                victoryBanner.classList.remove('hidden');
+            } else {
+                victoryBanner.classList.add('hidden');
+            }
+
+            const list = document.getElementById('challenges-list');
+            list.innerHTML = challengesData.map(ch => {
+                const isCompleted = unlockedUpTo > ch.id;
+                const isLocked = unlockedUpTo < ch.id;
+
+                const story = formatChallengeText(ch.story, currentUser.groupNum, currentUser.radioChannel);
+                const task = formatChallengeText(ch.task, currentUser.groupNum, currentUser.radioChannel);
+                const hint = formatChallengeText(ch.hint, currentUser.groupNum, currentUser.radioChannel);
+
+                if (isLocked) {
+                    return `
+                        <div class="bg-slate-100/90 rounded-3xl p-6 border-2 border-dashed border-slate-300 opacity-75 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-500 flex items-center justify-center shrink-0">
+                                    <i data-lucide="lock" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${ch.episode}</span>
+                                    <h3 class="text-lg font-bold text-slate-600">Repte ${ch.id}: ${ch.title}</h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Completa el Repte ${ch.id - 1} i introdueix el codi de 3 números de la placa autocorrectora per obrir aquest episodi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="bg-white rounded-3xl p-6 border-2 ${isCompleted ? 'border-emerald-300 bg-emerald-50/25' : 'border-amber-300 shadow-md'} space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider ${isCompleted ? 'text-emerald-700' : 'text-amber-700'}">${ch.episode}</span>
+                                <h3 class="text-xl font-bold text-slate-900">Repte ${ch.id}: ${ch.title}</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 ${isCompleted ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">
+                                <i data-lucide="${isCompleted ? 'check-circle-2' : 'radio'}" class="w-4 h-4"></i>
+                                <span>${isCompleted ? 'Superat · Insígnia aconseguida!' : `En curs · Canal Ràdio ${currentUser.radioChannel}`}</span>
+                            </span>
+                        </div>
+
+                        <p class="text-sm text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200/80 leading-relaxed">${story}</p>
+
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">Missió de Programació (MakeCode micro:bit):</div>
+                            <p class="text-sm text-slate-800 leading-relaxed">${task}</p>
+                            <div class="text-xs text-emerald-800 bg-white/80 px-3 py-2 rounded-xl border border-emerald-200/70">
+                                <strong>💡 Pista:</strong> ${hint}
+                            </div>
+                        </div>
+
+                        ${!isCompleted ? `
+                            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                                <div class="flex-1">
+                                    <label class="block text-xs font-bold text-amber-950 mb-1">Codi secret de 3 números de la Placa Autocorrectora:</label>
+                                    <input type="text" id="unlock-input-${ch.id}" maxlength="3" inputmode="numeric" placeholder="Ex: 123" class="w-full sm:w-44 px-4 py-2 rounded-xl border-2 border-amber-300 font-mono text-lg font-extrabold tracking-widest text-center uppercase focus:ring-2 focus:ring-emerald-500 outline-none">
+                                </div>
+                                <button onclick="verifyChallengeCode(${ch.id})" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow transition flex items-center justify-center gap-2">
+                                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                                    <span>Validar Codi</span>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            refreshIcons();
+        }
+
+        function verifyChallengeCode(challengeId) {
+            const input = document.getElementById(`unlock-input-${challengeId}`);
+            if (!input) return;
+            const entered = input.value.trim();
+            const challenge = challengesData.find(c => c.id === challengeId);
+
+            if (!challenge) return;
+            if (entered === challenge.unlockCode) {
+                const event = eventsData.find(e => e.id === currentUser.eventId);
+                const team = event?.teamsProgress.find(t => t.groupNum === currentUser.groupNum);
+                const nextStage = challengeId + 1;
+                if (team) {
+                    team.stage = nextStage;
+                    team.updatedAt = "Ara mateix";
+                }
+                currentUser.unlockedUpTo = nextStage;
+                renderStudentChallenges();
+                openBadgeAwardModal(challenge, nextStage > challengesData.length);
+            } else {
+                showToast("Aquest codi de 3 números no coincideix amb el de la placa autocorrectora. Torna-ho a provar!", "error");
+            }
+        }
+
+        function openBadgeAwardModal(challenge, isFinalChallenge) {
+            const titleEl = document.getElementById('modal-title');
+            const bodyEl = document.getElementById('modal-body');
+            if (!titleEl || !bodyEl) return;
+
+            titleEl.innerHTML = `<i data-lucide="award" class="w-5 h-5 text-amber-500"></i> <span>Nova Insígnia Desbloquejada!</span>`;
+            bodyEl.innerHTML = `
+                <div class="text-center space-y-5 py-3">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Repte ${challenge.id} Superat amb Èxit!</span>
+                    </div>
+
+                    <div class="relative mx-auto w-28 h-28 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-400 to-amber-500 p-1 shadow-xl">
+                        <div class="w-full h-full rounded-[20px] bg-white flex flex-col items-center justify-center text-amber-600">
+                            <i data-lucide="${challenge.badgeIcon}" class="w-12 h-12 text-amber-500"></i>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mt-1">Nivell ${challenge.id}/4</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 max-w-md mx-auto">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${currentUser.teamName}</p>
+                        <h4 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+                            Insígnia: ${challenge.badgeName}
+                        </h4>
+                        <p class="text-sm text-slate-600 leading-relaxed pt-1">
+                            ${isFinalChallenge
+                                ? "Increïble! Heu aconseguit la quarta i última insígnia oficial de la Mentoria 4.0 i heu salvat tots els fruiters del Segrià!"
+                                : `Molt bona feina! Ja teniu aquesta medalla a la vostra vitrina i s'ha desbloquejat automàticament el <strong>Repte ${challenge.id + 1}</strong>.`}
+                        </p>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="closeModal()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-display font-bold text-base shadow-lg transition inline-flex items-center gap-2">
+                            <span>${isFinalChallenge ? "Veure la Vitrina Completa" : `Anar al Repte ${challenge.id + 1}`}</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function loginTeacher() {
+            const nameInput = document.getElementById('teacher-login-name');
+            const passInput = document.getElementById('teacher-pass');
+            const rgpdCheck = document.getElementById('teacher-rgpd-check');
+
+            const teacherName = nameInput ? nameInput.value.trim() : "";
+            const password = passInput ? passInput.value.trim() : "";
+
+            if (!teacherName) {
+                showToast("Introdueix el teu nom o usuari docent.", "error");
+                return;
+            }
+            if (rgpdCheck && !rgpdCheck.checked) {
+                showToast("Has d'acceptar l'avís informatiu de protecció de dades (RGPD) per continuar.", "error");
+                return;
+            }
+
+            const matchedTeacher = registeredTeachers.find(
+                t => t.name.toLowerCase() === teacherName.toLowerCase() && t.password === password
+            );
+
+            if (!matchedTeacher) {
+                showToast("Usuari o contrasenya docent incorrectes (Demo: Marta Puig / docent2026).", "error");
+                return;
+            }
+
+            currentUser = {
+                role: 'teacher',
+                teacherName: matchedTeacher.name,
+                school: matchedTeacher.school
+            };
+
+            document.getElementById('session-role-label').textContent = `Docent · ${matchedTeacher.name}`;
+            document.getElementById('session-user-detail').textContent = matchedTeacher.school;
+            const hiddenTeacherInput = document.getElementById('ev-teacher-name');
+            if (hiddenTeacherInput) hiddenTeacherInput.value = matchedTeacher.name;
+
+            renderTeacherDashboard();
+            switchView('view-teacher');
+            showToast(`Benvingut/da, ${matchedTeacher.name}!`, "success");
+        }
+
+        function openTeacherRegisterModal() {
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="user-plus" class="w-5 h-5 text-blue-600"></i> <span>Alta i Sol·licitud d'Accés Docent</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-5">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 space-y-2">
+                        <div class="text-xs font-extrabold uppercase text-blue-900">Opció 1 · Inscripció Oficial (Formulari de Google)</div>
+                        <p class="text-xs text-blue-800">Omple el formulari de la Mentoria 4.0 del Segrià per sol·licitar el teu usuari i contrasenya oficial del centre:</p>
+                        <a href="${googleFormRegistrationUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow transition">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Obrir Formulari de Google</span>
+                        </a>
+                    </div>
+
+                    <form onsubmit="handleSelfRegisterTeacher(event)" class="space-y-3 border-t border-slate-100 pt-4">
+                        <div class="text-xs font-extrabold uppercase text-slate-700">Opció 2 · Crear Accés Ràpid per Provar Ara</div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nom i Cognoms (Usuari) *</label>
+                            <input type="text" id="self-reg-name" required placeholder="Ex: Carles Farré" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Centre Educatiu *</label>
+                            <input type="text" id="self-reg-school" required placeholder="Ex: Escola Pràctiques I (Lleida)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Crea una Contrasenya *</label>
+                            <input type="text" id="self-reg-pass" required placeholder="Ex: segria2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm">
+                        </div>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                            <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Crear i Entrar</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function handleSelfRegisterTeacher(e) {
+            e.preventDefault();
+            const name = document.getElementById('self-reg-name').value.trim();
+            const school = document.getElementById('self-reg-school').value.trim();
+            const password = document.getElementById('self-reg-pass').value.trim();
+
+            if (registeredTeachers.some(t => t.name.toLowerCase() === name.toLowerCase())) {
+                showToast("Aquest nom d'usuari docent ja està registrat.", "error");
+                return;
+            }
+
+            registeredTeachers.push({
+                id: `t-${Date.now()}`,
+                name,
+                school,
+                password,
+                active: true
+            });
+
+            document.getElementById('teacher-login-name').value = name;
+            document.getElementById('teacher-pass').value = password;
+            const rgpdCheck = document.getElementById('teacher-rgpd-check');
+            if (rgpdCheck) rgpdCheck.checked = true;
+
+            closeModal();
+            showToast(`Compte docent creat per a ${name}!`, "success");
+            loginTeacher();
+        }
+
+        function renderTeacherDashboard() {
+            if (!currentUser || currentUser.role !== 'teacher') return;
+
+            const myEvents = eventsData.filter(
+                ev => ev.teacher.toLowerCase() === currentUser.teacherName.toLowerCase()
+            );
+
+            const select = document.getElementById('teacher-event-select');
+            if (myEvents.length === 0) {
+                select.innerHTML = `<option value="">Encara no has creat cap esdeveniment</option>`;
+                selectedTeacherEventId = null;
+            } else {
+                if (!selectedTeacherEventId || !myEvents.some(e => e.id === selectedTeacherEventId)) {
+                    selectedTeacherEventId = myEvents[0].id;
+                }
+                select.innerHTML = myEvents.map(ev =>
+                    `<option value="${ev.id}" ${ev.id === selectedTeacherEventId ? 'selected' : ''}>${ev.school} (${ev.town}) · Codi: ${ev.code}</option>`
+                ).join('');
+            }
+
+            select.onchange = () => {
+                selectedTeacherEventId = select.value;
+                renderTeacherSelectedEvent();
+            };
+
+            renderTeacherSelectedEvent();
+        }
+
+        function renderTeacherSelectedEvent() {
+            const ev = eventsData.find(e => e.id === selectedTeacherEventId);
+            const codeBox = document.getElementById('teacher-active-code');
+            const metaBox = document.getElementById('teacher-event-meta');
+            const chartContainer = document.getElementById('teacher-live-chart');
+
+            if (!ev) {
+                codeBox.textContent = "------";
+                metaBox.textContent = "Crea el teu primer esdeveniment amb el formulari de l'esquerra per obtenir un codi d'aula.";
+                chartContainer.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Sense dades d'equips encara.</p>`;
+                return;
+            }
+
+            codeBox.textContent = ev.code;
+            metaBox.textContent = `${ev.school} (${ev.town}) · ${ev.grade} · ${ev.studentsCount} alumnes · Data: ${ev.date}`;
+            renderLiveProgressChart(ev, chartContainer);
+        }
+
+        function renderLiveProgressChart(ev, container) {
+            if (!ev.teamsProgress || ev.teamsProgress.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Cap equip s'ha connectat encara amb el codi <strong>${ev.code}</strong>.</p>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="space-y-3">
+                    ${ev.teamsProgress.map(team => {
+                        const completed = Math.min(team.stage - 1, challengesData.length);
+                        const pct = Math.round((completed / challengesData.length) * 100);
+                        return `
+                            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-bold text-slate-800">${team.name} <span class="text-slate-400 font-normal">(Canal ${10 + team.groupNum})</span></span>
+                                    <span class="font-bold ${pct === 100 ? 'text-emerald-600' : 'text-blue-600'}">${completed}/${challengesData.length} reptes (${pct}%) · <span class="text-slate-400 font-normal">${team.updatedAt}</span></span>
+                                </div>
+                                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full transition-all duration-500 rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-blue-500'}" style="width: ${Math.max(pct, 6)}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function handleCreateEvent(e) {
+            e.preventDefault();
+            const school = document.getElementById('ev-school').value.trim();
+            const town = document.getElementById('ev-town').value.trim();
+            const grade = document.getElementById('ev-grade').value.trim();
+            const studentsCount = parseInt(document.getElementById('ev-students').value, 10) || 25;
+            const date = document.getElementById('ev-date').value;
+            const teacherName = currentUser?.teacherName || document.getElementById('ev-teacher-name').value.trim();
+
+            const prefix = town.replace(/[^a-zA-Z]/g, '').substring(0, 5).toUpperCase() || "SEGRI";
+            const randomNum = Math.floor(10 + Math.random() * 89);
+            const code = `${prefix}${randomNum}`;
+
+            const newEvent = {
+                id: `ev-${Date.now()}`,
+                code,
+                school,
+                town,
+                teacher: teacherName,
+                grade,
+                studentsCount,
+                date,
+                status: "active",
+                teamsProgress: [
+                    { name: "Equip 1 · Prova", groupNum: 1, stage: 1, updatedAt: "Ara mateix" }
+                ]
+            };
+
+            eventsData.unshift(newEvent);
+            selectedTeacherEventId = newEvent.id;
+            renderTeacherDashboard();
+            showToast(`Esdeveniment creat! Codi d'accés per a l'alumnat: ${code}`, "success");
+        }
+
+        function simulateStudentProgress() {
+            const ev = eventsData.find(e => e.id === selectedTeacherEventId);
+            if (!ev || !ev.teamsProgress.length) {
+                showToast("Selecciona un esdeveniment actiu amb equips connectats.", "info");
+                return;
+            }
+            const pending = ev.teamsProgress.filter(t => t.stage <= challengesData.length);
+            if (pending.length === 0) {
+                showToast("Tots els equips d'aquest esdeveniment ja han completat els 4 reptes!", "success");
+                return;
+            }
+            const randomTeam = pending[Math.floor(Math.random() * pending.length)];
+            randomTeam.stage += 1;
+            randomTeam.updatedAt = "Ara mateix";
+            renderTeacherSelectedEvent();
+            showToast(`${randomTeam.name} ha desbloquejat el Repte ${Math.min(randomTeam.stage, 4)}!`, "info");
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass !== 'adminsegria') {
+                showToast("Clau d'administrador incorrecta (Demo: adminsegria).", "error");
+                return;
+            }
+            currentUser = { role: 'admin', teacherName: 'Coordinació Mentoria 4.0' };
+            document.getElementById('session-role-label').textContent = "Administrador 4.0";
+            document.getElementById('session-user-detail').textContent = "Visió Global Comarca del Segrià";
+
+            renderAdminDashboard();
+            switchView('view-admin');
+            showToast("Sessió iniciada com a Administrador 4.0 del Segrià.", "success");
+        }
+
+        function renderAdminDashboard() {
+            renderComarcaMap('admin-comarca-map');
+            renderAdminEventsList();
+            renderAdminChallengesEditor();
+            renderAdminTeachersList();
+            refreshIcons();
+        }
+
+        function switchAdminTab(tab) {
+            const panels = {
+                events: document.getElementById('admin-panel-events'),
+                teachers: document.getElementById('admin-panel-teachers'),
+                challenges: document.getElementById('admin-panel-challenges')
+            };
+            const tabs = {
+                events: document.getElementById('tab-admin-events'),
+                teachers: document.getElementById('tab-admin-teachers'),
+                challenges: document.getElementById('tab-admin-challenges')
+            };
+
+            Object.keys(panels).forEach(k => {
+                if (panels[k]) panels[k].classList.toggle('hidden', k !== tab);
+                if (tabs[k]) {
+                    tabs[k].className = k === tab
+                        ? "pb-3 text-sm font-bold border-b-2 border-purple-600 text-purple-700 transition"
+                        : "pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition";
+                }
+            });
+            refreshIcons();
+        }
+
+        function renderAdminTeachersList() {
+            const container = document.getElementById('admin-teachers-list');
+            if (!container) return;
+
+            container.innerHTML = registeredTeachers.map(t => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div>
+                        <div class="font-bold text-sm text-slate-900">${t.name}</div>
+                        <div class="text-xs text-slate-500">${t.school} · Contrasenya: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-purple-700">${t.password}</code></div>
+                    </div>
+                    <button onclick="deleteRegisteredTeacher('${t.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+                        Revocar Accés
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function handleAdminCreateTeacher(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-teacher-name').value.trim();
+            const school = document.getElementById('new-teacher-school').value.trim();
+            const password = document.getElementById('new-teacher-pass').value.trim();
+
+            registeredTeachers.push({
+                id: `t-${Date.now()}`,
+                name,
+                school,
+                password,
+                active: true
+            });
+
+            e.target.reset();
+            renderAdminTeachersList();
+            showToast(`Usuari docent ${name} creat correctament.`, "success");
+        }
+
+        function deleteRegisteredTeacher(teacherId) {
+            const idx = registeredTeachers.findIndex(t => t.id === teacherId);
+            if (idx !== -1) {
+                const name = registeredTeachers[idx].name;
+                registeredTeachers.splice(idx, 1);
+                renderAdminTeachersList();
+                showToast(`Accés de ${name} eliminat.`, "info");
+            }
+        }
+
+        function openGoogleFormConfigModal() {
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="link" class="w-5 h-5 text-blue-600"></i> <span>Enllaç del Formulari de Google (Inscripció Docents)</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <form onsubmit="saveGoogleFormUrl(event)" class="space-y-3">
+                    <p class="text-xs text-slate-600">Enganxa aquí l'adreça URL del vostre Formulari de Google perquè els docents s'hi puguin inscriure des de la portada:</p>
+                    <input type="url" id="google-form-url-input" value="${googleFormRegistrationUrl}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono">
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs">Desar Enllaç</button>
+                    </div>
+                </form>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function saveGoogleFormUrl(e) {
+            e.preventDefault();
+            googleFormRegistrationUrl = document.getElementById('google-form-url-input').value.trim();
+            closeModal();
+            showToast("Enllaç del Formulari de Google actualitzat!", "success");
+        }
+
+        function filterAdminEvents(filter) {
+            currentAdminFilter = filter;
+            ['all', 'active', 'future', 'past'].forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (btn) {
+                    btn.className = f === filter
+                        ? "px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white"
+                        : "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+                }
+            });
+            renderAdminEventsList();
+        }
+
+        function renderAdminEventsList() {
+            const container = document.getElementById('admin-events-list');
+            if (!container) return;
+
+            const filtered = currentAdminFilter === 'all'
+                ? eventsData
+                : eventsData.filter(ev => ev.status === currentAdminFilter);
+
+            const statusConfig = {
+                active: { label: "En Curs Ara", badge: "bg-emerald-100 text-emerald-800" },
+                future: { label: "Programat", badge: "bg-blue-100 text-blue-800" },
+                past: { label: "Finalitzat", badge: "bg-purple-100 text-purple-800" }
+            };
+
+            container.innerHTML = filtered.map(ev => {
+                const st = statusConfig[ev.status] || statusConfig.active;
+                const isSelected = ev.id === selectedAdminEventId;
+                return `
+                    <div class="bg-white rounded-3xl p-5 border-2 ${isSelected ? 'border-purple-500 shadow-md' : 'border-slate-200'} space-y-3 transition">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${st.badge}">${st.label}</span>
+                                <h4 class="font-bold text-slate-900 text-base mt-1">${ev.school} (${ev.town})</h4>
+                                <p class="text-xs text-slate-500">Docent: <strong>${ev.teacher}</strong> · ${ev.grade} (${ev.studentsCount} alumnes) · ${ev.date}</p>
+                            </div>
+                            <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800">${ev.code}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                            <button onclick="inspectAdminEvent('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs transition">
+                                Veure Progrés (${ev.teamsProgress.length} equips)
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openEditEventModal('${ev.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-700 transition" title="Editar esdeveniment">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="confirmDeleteEvent('${ev.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-700 transition" title="Esborrar esdeveniment">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            inspectAdminEvent(selectedAdminEventId);
+            refreshIcons();
+        }
+
+        function inspectAdminEvent(eventId) {
+            const ev = eventsData.find(e => e.id === eventId) || eventsData[0];
+            if (!ev) return;
+            selectedAdminEventId = ev.id;
+            const titleEl = document.getElementById('admin-inspector-title');
+            const badgeEl = document.getElementById('admin-inspector-badge');
+            const chartEl = document.getElementById('admin-live-chart');
+            if (titleEl) titleEl.textContent = `Detall en temps real: ${ev.school} (${ev.town})`;
+            if (badgeEl) badgeEl.textContent = `Codi: ${ev.code}`;
+            if (chartEl) renderLiveProgressChart(ev, chartEl);
+        }
+
+        function openEditEventModal(eventId) {
+            const ev = eventsData.find(e => e.id === eventId);
+            if (!ev) return;
+
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="pencil" class="w-5 h-5 text-blue-600"></i> <span>Editar Esdeveniment (${ev.code})</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <form onsubmit="saveEditedEvent(event, '${ev.id}')" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Centre Educatiu *</label>
+                        <input type="text" id="edit-ev-school" value="${ev.school}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Municipi *</label>
+                            <input type="text" id="edit-ev-town" value="${ev.town}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Docent Responsable *</label>
+                            <input type="text" id="edit-ev-teacher" value="${ev.teacher}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Codi *</label>
+                            <input type="text" id="edit-ev-code" value="${ev.code}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono uppercase text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Data *</label>
+                            <input type="date" id="edit-ev-date" value="${ev.date}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Estat *</label>
+                            <select id="edit-ev-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                <option value="active" ${ev.status === 'active' ? 'selected' : ''}>En Curs</option>
+                                <option value="future" ${ev.status === 'future' ? 'selected' : ''}>Programat</option>
+                                <option value="past" ${ev.status === 'past' ? 'selected' : ''}>Finalitzat</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs">Desar Canvis</button>
+                    </div>
+                </form>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function saveEditedEvent(e, eventId) {
+            e.preventDefault();
+            const ev = eventsData.find(item => item.id === eventId);
+            if (!ev) return;
+
+            ev.school = document.getElementById('edit-ev-school').value.trim();
+            ev.town = document.getElementById('edit-ev-town').value.trim();
+            ev.teacher = document.getElementById('edit-ev-teacher').value.trim();
+            ev.code = document.getElementById('edit-ev-code').value.trim().toUpperCase();
+            ev.date = document.getElementById('edit-ev-date').value;
+            ev.status = document.getElementById('edit-ev-status').value;
+
+            closeModal();
+            renderAdminDashboard();
+            showToast("Esdeveniment actualitzat correctament.", "success");
+        }
+
+        function confirmDeleteEvent(eventId) {
+            const ev = eventsData.find(e => e.id === eventId);
+            if (!ev) return;
+
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600"></i> <span>Esborrar Esdeveniment</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-700">Estàs segur que vols eliminar l'esdeveniment de <strong>${ev.school} (${ev.town})</strong> amb codi <code class="font-mono font-bold">${ev.code}</code>?</p>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                        <button onclick="deleteEvent('${ev.id}')" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">Sí, Esborrar</button>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function deleteEvent(eventId) {
+            const idx = eventsData.findIndex(e => e.id === eventId);
+            if (idx !== -1) {
+                eventsData.splice(idx, 1);
+                if (selectedAdminEventId === eventId) {
+                    selectedAdminEventId = eventsData[0]?.id || null;
+                }
+                closeModal();
+                renderAdminDashboard();
+                showToast("Esdeveniment eliminat.", "info");
+            }
+        }
+
+        function renderAdminChallengesEditor() {
+            const container = document.getElementById('admin-challenges-editor');
+            if (!container) return;
+
+            container.innerHTML = challengesData.map(ch => `
+                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase text-purple-700">Repte ${ch.id} · Insígnia: ${ch.badgeName}</span>
+                        <span class="text-xs font-mono bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg font-bold">Codi Desbloqueig: ${ch.unlockCode}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Títol del Repte</label>
+                            <input type="text" id="admin-ch-title-${ch.id}" value="${ch.title}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Codi de 3 Dígits</label>
+                            <input type="text" id="admin-ch-code-${ch.id}" maxlength="3" value="${ch.unlockCode}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Enunciat de la Missió (Accepta {CHANNEL} i {EXPECTED_1})</label>
+                        <textarea id="admin-ch-task-${ch.id}" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">${ch.task}</textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button onclick="saveAdminChallenge(${ch.id})" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition">
+                            Desar Canvis del Repte ${ch.id}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveAdminChallenge(challengeId) {
+            const ch = challengesData.find(c => c.id === challengeId);
+            if (!ch) return;
+            ch.title = document.getElementById(`admin-ch-title-${challengeId}`).value.trim();
+            ch.unlockCode = document.getElementById(`admin-ch-code-${challengeId}`).value.trim();
+            ch.task = document.getElementById(`admin-ch-task-${challengeId}`).value.trim();
+            renderAdminChallengesEditor();
+            showToast(`Repte ${challengeId} actualitzat!`, "success");
+        }
+
+        function renderVisualMakeCodeBlocks(challengeId) {
+            if (challengeId === 1) {
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 select-none">
+                        <div class="rounded-xl overflow-hidden shadow-sm border border-sky-600/30 bg-[#1e90ff] text-white text-xs font-bold">
+                            <div class="px-3 py-2 bg-[#187bcd] flex items-center gap-1.5">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                <span>al iniciar</span>
+                            </div>
+                            <div class="p-2.5 pl-4 space-y-1.5 bg-white/10">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#e3008c] shadow-sm flex items-center gap-1.5">
+                                    <span>ràdio estableix el grup</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-white text-slate-900 font-mono text-[11px]">10 + Equip</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden shadow-sm border border-purple-700/30 bg-[#8e24aa] text-white text-xs font-bold">
+                            <div class="px-3 py-2 bg-[#7b1fa2] flex items-center gap-1.5">
+                                <span>en prémer els botons</span>
+                                <span class="px-2 py-0.5 rounded bg-purple-950/60">A+B</span>
+                            </div>
+                            <div class="p-2.5 pl-4 space-y-1.5 bg-white/10">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#1e90ff] shadow-sm">mostra icona ✔</div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#e3008c] shadow-sm flex items-center gap-1.5">
+                                    <span>ràdio envia número</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-white text-slate-900 font-mono text-[11px]">Equip × 10 + 5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (challengeId === 2) {
+                return `
+                    <div class="rounded-xl overflow-hidden shadow-sm border border-purple-700/30 bg-[#8e24aa] text-white text-xs font-bold select-none">
+                        <div class="px-3 py-2 bg-[#7b1fa2] flex items-center gap-1.5">
+                            <span>en prémer el botó</span>
+                            <span class="px-2 py-0.5 rounded bg-purple-950/60">B</span>
+                        </div>
+                        <div class="p-2.5 pl-4 space-y-1.5 bg-white/10">
+                            <div class="rounded-lg bg-[#00a4a6] p-2 space-y-1.5 shadow-sm">
+                                <div class="flex flex-wrap items-center gap-1">
+                                    <span>si</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-[#00787a] font-mono text-[11px]">temperatura &gt; 25 I nivell de llum &gt; 150</span>
+                                    <span>llavors</span>
+                                </div>
+                                <div class="pl-3 space-y-1">
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-[#e3008c] flex items-center gap-1.5">
+                                        <span>ràdio envia cadena</span>
+                                        <span class="px-2 py-0.5 rounded bg-white text-slate-900 font-mono text-[11px]">"ALERTA_CALOR"</span>
+                                    </div>
+                                    <div class="px-2.5 py-1.5 rounded-lg bg-[#1e90ff] flex items-center gap-1.5">
+                                        <span>mostra cadena</span>
+                                        <span class="px-2 py-0.5 rounded bg-white text-slate-900 font-mono text-[11px]">"OK"</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            if (challengeId === 3) {
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 select-none text-white text-xs font-bold">
+                        <div class="rounded-xl overflow-hidden bg-[#8e24aa]">
+                            <div class="px-3 py-1.5 bg-[#7b1fa2]">en sacsejar</div>
+                            <div class="p-2 pl-3 space-y-1 bg-white/10">
+                                <div class="px-2 py-1 rounded bg-[#dc143c]">canvia litres per <span class="px-1.5 rounded-full bg-white text-slate-900">25</span></div>
+                                <div class="px-2 py-1 rounded bg-[#1e90ff]">mostra número <span class="px-1.5 rounded-full bg-[#dc143c]">litres</span></div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-[#8e24aa]">
+                            <div class="px-3 py-1.5 bg-[#7b1fa2]">en prémer botó A</div>
+                            <div class="p-2 pl-3 space-y-1 bg-white/10">
+                                <div class="px-2 py-1 rounded bg-[#dc143c]">canvia litres per <span class="px-1.5 rounded-full bg-white text-slate-900">-5</span></div>
+                                <div class="px-2 py-1 rounded bg-[#1e90ff]">mostra número <span class="px-1.5 rounded-full bg-[#dc143c]">litres</span></div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl overflow-hidden bg-[#8e24aa]">
+                            <div class="px-3 py-1.5 bg-[#7b1fa2]">en prémer A+B</div>
+                            <div class="p-2 pl-3 space-y-1 bg-white/10">
+                                <div class="px-2 py-1 rounded bg-[#e3008c]">ràdio envia número <span class="px-1.5 rounded-full bg-[#dc143c]">litres</span></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="rounded-xl overflow-hidden shadow-sm border border-purple-700/30 bg-[#8e24aa] text-white text-xs font-bold select-none">
+                    <div class="px-3 py-2 bg-[#7b1fa2] flex items-center gap-1.5">
+                        <span>en prémer els botons</span>
+                        <span class="px-2 py-0.5 rounded bg-purple-950/60">A+B</span>
+                    </div>
+                    <div class="p-2.5 pl-4 space-y-1.5 bg-white/10">
+                        <div class="rounded-lg bg-[#00a4a6] p-2 space-y-1.5 shadow-sm">
+                            <div class="flex flex-wrap items-center gap-1">
+                                <span>si</span>
+                                <span class="px-2 py-0.5 rounded-full bg-[#00787a] font-mono text-[11px]">brúixola &gt;= 120 I brúixola &lt;= 150</span>
+                                <span>llavors</span>
+                            </div>
+                            <div class="pl-3 space-y-1">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#e3008c] flex items-center gap-1.5">
+                                    <span>ràdio envia cadena</span>
+                                    <span class="px-2 py-0.5 rounded bg-white text-slate-900 font-mono text-[11px]">"MISSIÓ_COMPLETA"</span>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-[#e65100]">reprodueix melodia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleMakeCodeEmbed(containerId, url) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            if (!container.classList.contains('hidden')) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+            const shareId = url.split('/').pop();
+            container.classList.remove('hidden');
+            container.innerHTML = `
+                <div class="mt-2 rounded-2xl overflow-hidden border-2 border-sky-200 bg-slate-900">
+                    <iframe src="https://makecode.microbit.org/---codeembed#pub:${shareId}" class="w-full h-80 border-0" allowfullscreen loading="lazy"></iframe>
+                </div>
+            `;
+        }
+
+        function openSolutionsModal() {
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="book-open-check" class="w-5 h-5 text-emerald-600"></i> <span>Solucionari Oficial dels 4 Reptes (Blocs + MakeCode)</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-5">
+                    <p class="text-xs text-slate-600">Cada equip treballa al seu <strong>Grup de Ràdio (10 + Núm. Equip)</strong> perquè no hi hagi interferències a l'aula. Pots consultar l'esquema de blocs o obrir directament cada projecte a MakeCode:</p>
+                    ${challengesData.map(ch => `
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="font-bold text-sm text-slate-900">Repte ${ch.id}: ${ch.title}</h4>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-mono text-xs font-bold">Codi: ${ch.unlockCode}</span>
+                                    <button onclick="toggleMakeCodeEmbed('embed-sol-${ch.id}', '${ch.makecodeUrl}')" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs transition flex items-center gap-1">
+                                        <i data-lucide="blocks" class="w-3.5 h-3.5"></i>
+                                        <span>Visor Blocs MakeCode</span>
+                                    </button>
+                                    <a href="${ch.makecodeUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition flex items-center gap-1">
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                        <span>Obrir MakeCode</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Suport gràfic amb blocs MakeCode -->
+                            ${renderVisualMakeCodeBlocks(ch.id)}
+
+                            <!-- Visor incrustat MakeCode desplegable -->
+                            <div id="embed-sol-${ch.id}" class="hidden"></div>
+
+                            <!-- Explicació en llenguatge natural / pseudocodi -->
+                            <details class="group">
+                                <summary class="text-[11px] font-bold text-slate-500 cursor-pointer hover:text-slate-800 select-none">
+                                    Veure explicació pas a pas en llenguatge natural
+                                </summary>
+                                <pre class="mt-2 bg-slate-900 text-emerald-300 p-3 rounded-xl text-xs font-mono overflow-x-auto leading-relaxed">${ch.solutionBlocks}</pre>
+                            </details>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function openControlBoardModal() {
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="cpu" class="w-5 h-5 text-amber-600"></i> <span>Placa Autocorrectora · Blocs i MakeCode</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-extrabold uppercase text-sky-900">Projecte Base MakeCode (Blocs)</div>
+                            <p class="text-xs text-sky-800 mt-0.5">Obre el projecte oficial en format blocs o previsualitza'l aquí mateix:</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="toggleMakeCodeEmbed('embed-control-board', '${CONTROL_BOARD_MAKECODE_URL}')" class="px-3 py-2 rounded-xl bg-white hover:bg-sky-100 text-sky-900 border border-sky-300 font-bold text-xs transition flex items-center gap-1.5">
+                                <i data-lucide="blocks" class="w-4 h-4"></i>
+                                <span>Veure Blocs</span>
+                            </button>
+                            <a href="${CONTROL_BOARD_MAKECODE_URL}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow transition flex items-center gap-1.5">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                <span>Obrir a MakeCode</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div id="embed-control-board" class="hidden"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-50 p-4 rounded-2xl border border-amber-200">
+                        <div class="text-xs text-amber-950">
+                            Selecciona el <strong>Número d'Equip</strong> per veure els paràmetres exactes de la seva placa autocorrectora (Canal i Repte 1):
+                        </div>
+                        <select id="control-board-group-select" onchange="updateControlBoardCode()" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold text-sm text-slate-900 shrink-0">
+                            ${Array.from({ length: 12 }, (_, i) => `<option value="${i + 1}">Equip ${i + 1} (Grup Ràdio ${11 + i})</option>`).join('')}
+                        </select>
+                    </div>
+                    <pre id="control-board-code-box" class="bg-slate-900 text-amber-300 p-4 rounded-2xl text-xs font-mono overflow-x-auto leading-relaxed"></pre>
+                </div>
+            `;
+            updateControlBoardCode();
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function updateControlBoardCode() {
+            const groupNum = parseInt(document.getElementById('control-board-group-select')?.value, 10) || 1;
+            const channel = 10 + groupNum;
+            const expected1 = groupNum * 10 + 5;
+            const codeBox = document.getElementById('control-board-code-box');
+            if (!codeBox) return;
+
+            codeBox.textContent = `// PLACA AUTOCORRECTORA - EQUIP ${groupNum} (GRUP RÀDIO ${channel})
+// Càrrega prèvia a MakeCode (JavaScript / Python / Blocs)
+
+radio.setGroup(${channel})
+basic.showString("E${groupNum}")
+
+radio.onReceivedNumber(function (receivedNumber) {
+    // Repte 1: número esperat = ${expected1}
+    if (receivedNumber == ${expected1}) {
+        basic.showString("418")
+    }
+    // Repte 3: cabal exacte = 70 litres
+    if (receivedNumber == 70) {
+        basic.showString("952")
+    }
+})
+
+radio.onReceivedString(function (receivedString) {
+    // Repte 2: alerta calor
+    if (receivedString == "ALERTA_CALOR") {
+        basic.showString("739")
+    }
+    // Repte 4: missió completa
+    if (receivedString == "MISSIÓ_COMPLETA") {
+        basic.showString("100")
+    }
+})`;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('info-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-500',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSelectedGroupPreview();
+            renderComarcaMap('landing-comarca-map');
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
