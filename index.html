@@ -543,8 +543,9 @@
     <!-- LÒGICA DE L'APLICACIÓ (JAVASCRIPT)                                    -->
     <!-- ===================================================================== -->
     <script>
+        const DEFAULT_GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYEUXeyE6FEdzBHh27YWdHwQfEIVIg97EDngCT0ozkNzNHNtfd5vObySzlr4nErlADvYz3b9jPRpoN/pub?output=csv";
         let googleFormRegistrationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSck1W5XV1MmPtPBqCSKajsM5ZBn3AtYN0DsxAdViZ5ealhGDQ/viewform?usp=header";
-        let googleSheetsCsvUrl = localStorage.getItem('segria_gsheets_csv_url') || "";
+        let googleSheetsCsvUrl = localStorage.getItem('segria_gsheets_csv_url') || DEFAULT_GOOGLE_SHEETS_CSV_URL;
         let autoSyncInterval = null;
 
         let pendingTeacherRequests = JSON.parse(localStorage.getItem('segria_pending_teachers') || '[]');
@@ -1721,12 +1722,12 @@
         }
 
         function unlinkGoogleSheetsCsv() {
-            googleSheetsCsvUrl = "";
-            persistPlatformState();
+            googleSheetsCsvUrl = DEFAULT_GOOGLE_SHEETS_CSV_URL;
+            localStorage.removeItem('segria_gsheets_csv_url');
             updateAutoSyncPill();
             renderAdminTeachersList();
             closeModal();
-            showToast("Sincronització CSV desvinculada.", "info");
+            showToast("S'ha restaurat l'enllaç CSV per defecte de la Mentoria 4.0.", "info");
         }
 
         function parseCsvRow(line) {
