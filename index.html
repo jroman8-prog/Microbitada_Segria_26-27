@@ -120,7 +120,7 @@
                         <div class="space-y-3 pt-1">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Codi de l'Esdeveniment *</label>
-                                <input type="text" id="student-event-code" value="SEGRIA26" placeholder="Ex: SEGRIA26" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-emerald-200 font-mono font-bold uppercase text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                                <input type="text" id="student-event-code" placeholder="Ex: ALCAR26" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-emerald-200 font-mono font-bold uppercase text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Número d'Equip (Placa Autocorrectora) *</label>
@@ -164,12 +164,11 @@
                         <div class="space-y-2.5 pt-1">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Usuari / Nom Docent *</label>
-                                <input type="text" id="teacher-login-name" value="Marta Puig" placeholder="Ex: Marta Puig" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                                <input type="text" id="teacher-login-name" placeholder="Nom i cognoms registrats" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Contrasenya Personal *</label>
-                                <input type="password" id="teacher-pass" value="docent2026" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
-                                <span class="text-[11px] text-slate-400">Demo: <strong>Marta Puig</strong> / <code class="bg-slate-100 px-1 rounded">docent2026</code></span>
+                                <input type="password" id="teacher-pass" placeholder="Introdueix la teva contrasenya" class="w-full px-3 py-2 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
                             </div>
                             <label class="flex items-start gap-2 pt-1 cursor-pointer select-none">
                                 <input type="checkbox" id="teacher-rgpd-check" checked class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0">
@@ -220,36 +219,39 @@
             <div class="bg-white rounded-3xl p-6 border-2 border-emerald-200 shadow-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
-                        <h3 class="font-display text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <h3 class="font-display font-bold text-xl text-slate-900 flex items-center gap-2">
                             <i data-lucide="map-pin" class="w-5 h-5 text-emerald-600"></i>
-                            <span>Mapa en Viu de la Microbitada al Segrià</span>
+                            <span>Mapa d'Esdeveniments de la Comarca del Segrià</span>
                         </h3>
-                        <p class="text-xs text-slate-500">Fes clic sobre qualsevol municipi per veure el centre educatiu participant.</p>
+                        <p class="text-xs text-slate-500">Centres educatius participants amb esdeveniments en curs, programats o finalitzats.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-                        <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> En curs ara</span>
-                        <span class="flex items-center gap-1.5 text-blue-700"><span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span> Programats</span>
-                        <span class="flex items-center gap-1.5 text-purple-700"><span class="w-3 h-3 rounded-full bg-purple-600 inline-block"></span> Realitzats</span>
+                        <span class="flex items-center gap-1.5 text-emerald-700"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> En curs ara</span>
+                        <span class="flex items-center gap-1.5 text-blue-700"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Programat</span>
+                        <span class="flex items-center gap-1.5 text-purple-700"><span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span> Finalitzat</span>
                     </div>
                 </div>
+                <div id="landing-kpis-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
                 <div id="landing-comarca-map"></div>
             </div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- VISTA 2: AVENTURA DE L'ALUMNAT (4 REPTES + INSÍGNIES + TEMPS)     -->
+        <!-- VISTA 2: ALUMNAT (4 REPTES + INSÍGNIES + TEMPORITZADOR 60 MIN)    -->
         <!-- ================================================================= -->
         <section id="view-student" class="hidden space-y-6">
-            <!-- Barra superior d'estat de l'equip i compte enrere 90 min -->
-            <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span id="student-team-badge" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs"></span>
-                    <h2 id="student-event-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1"></h2>
+                    <div class="flex items-center gap-2">
+                        <span id="student-team-badge" class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-bold text-xs">Equip</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-bold text-xs">6è Primària</span>
+                    </div>
+                    <h2 id="student-event-title" class="font-display font-bold text-xl text-slate-900 mt-1">Missió Segrià</h2>
                 </div>
                 <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow">
                     <i data-lucide="timer" class="w-5 h-5 text-amber-400"></i>
                     <div>
-                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Temps Restant (60 min)</div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Temps Restant</div>
                         <div id="mission-timer" class="font-mono text-xl font-extrabold text-amber-300">60:00</div>
                     </div>
                 </div>
@@ -337,7 +339,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Data *</label>
-                                <input type="date" id="ev-date" value="2026-12-11" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                                <input type="date" id="ev-date" value="2026-12-16" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
                             </div>
                         </div>
                         <input type="hidden" id="ev-teacher-name">
@@ -399,8 +401,9 @@
                 <button onclick="switchAdminTab('events')" id="tab-admin-events" class="pb-3 text-sm font-bold border-b-2 border-purple-600 text-purple-700 transition">
                     Tots els Esdeveniments (Actius, Passats, Futurs)
                 </button>
-                <button onclick="switchAdminTab('teachers')" id="tab-admin-teachers" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
-                    Gestió de Docents (Usuaris i Contrasenyes)
+                <button onclick="switchAdminTab('teachers')" id="tab-admin-teachers" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-1.5">
+                    <span>Gestió de Docents (Usuaris i Contrasenyes)</span>
+                    <span id="pending-requests-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-extrabold">0</span>
                 </button>
                 <button onclick="switchAdminTab('challenges')" id="tab-admin-challenges" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition">
                     Gestió d'Activitats i Reptes (4 Reptes)
@@ -409,6 +412,9 @@
 
             <!-- SUBVISTA ADMIN A: TOTS ELS ESDEVENIMENTS + MAPA -->
             <div id="admin-panel-events" class="space-y-6">
+                <!-- INDICADORS D'IMPACTE I PARTICIPACIÓ COMARCAL -->
+                <div id="admin-impact-metrics" class="space-y-3"></div>
+
                 <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
                     <h3 class="font-bold text-sm text-slate-800 mb-3">Mapa Comarcal d'Esdeveniments</h3>
                     <div id="admin-comarca-map"></div>
@@ -441,7 +447,7 @@
                             <i data-lucide="user-plus" class="w-5 h-5 text-purple-600"></i>
                             <span>Donar d'Alta Nou Docent</span>
                         </h3>
-                        <p class="text-xs text-slate-500">Crea credencials personals per als docents que s'hagin inscrit via formulari o sol·licitud.</p>
+                        <p class="text-xs text-slate-500">Crea credencials personals per als docents o aprova automàticament les sol·licituds del Google Forms.</p>
                         <form onsubmit="handleAdminCreateTeacher(event)" class="space-y-3">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Nom i Cognoms (Usuari) *</label>
@@ -464,14 +470,30 @@
                     <div class="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                             <div>
-                                <h3 class="font-bold text-slate-900 text-lg">Docents Registrats a la Plataforma</h3>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-slate-900 text-lg">Docents Registrats a la Plataforma</h3>
+                                    <span id="auto-sync-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
+                                        Sync CSV no vinculat
+                                    </span>
+                                </div>
                                 <p class="text-xs text-slate-500">Cada docent només visualitza els esdeveniments associats al seu usuari.</p>
                             </div>
-                            <button onclick="openGoogleFormConfigModal()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition flex items-center gap-1.5">
-                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                <span>Configurar Enllaç Google Forms</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="openGoogleSyncModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Configurar Auto-Sync Sheets</span>
+                                </button>
+                                <button onclick="clearAllPendingTeachers()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 transition flex items-center gap-1.5">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    <span>Netejar Pendents</span>
+                                </button>
+                                <button onclick="openGoogleFormConfigModal()" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs border border-blue-200 transition flex items-center gap-1.5">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    <span>Enllaç Google Forms</span>
+                                </button>
+                            </div>
                         </div>
+                        <div id="admin-pending-teachers-list" class="space-y-2"></div>
                         <div id="admin-teachers-list" class="space-y-2.5"></div>
                     </div>
                 </div>
@@ -522,13 +544,11 @@
     <!-- ===================================================================== -->
     <script>
         let googleFormRegistrationUrl = "https://docs.google.com/forms/d/e/1FAIpQLSck1W5XV1MmPtPBqCSKajsM5ZBn3AtYN0DsxAdViZ5ealhGDQ/viewform?usp=header";
+        let googleSheetsCsvUrl = localStorage.getItem('segria_gsheets_csv_url') || "";
+        let autoSyncInterval = null;
 
-        let registeredTeachers = [
-            { id: "t-1", name: "Marta Puig", school: "Escola Joc de la Bola (Lleida)", password: "docent2026", active: true },
-            { id: "t-2", name: "Jordi Soler", school: "Escola Francesc Feliu (Aitona)", password: "docent2026", active: true },
-            { id: "t-3", name: "Anna Vila", school: "Escola Ramon Perelló (Torres de Segre)", password: "docent2026", active: true },
-            { id: "t-4", name: "Pau Roca", school: "Escola La Coma (Torrefarrera)", password: "docent2026", active: true }
-        ];
+        let pendingTeacherRequests = JSON.parse(localStorage.getItem('segria_pending_teachers') || '[]');
+        let registeredTeachers = JSON.parse(localStorage.getItem('segria_registered_teachers') || '[]');
 
         const SEGRIA_COORDINATES = {
             "Lleida": { x: 245, y: 185 },
@@ -600,75 +620,18 @@
 
         const CONTROL_BOARD_MAKECODE_URL = "https://makecode.microbit.org/S49298-07090-74791-44442";
 
-        let eventsData = [
-            {
-                id: "ev-1",
-                code: "SEGRIA26",
-                school: "Escola Joc de la Bola",
-                town: "Lleida",
-                teacher: "Marta Puig",
-                grade: "6è Primària",
-                studentsCount: 26,
-                date: "2026-12-11",
-                status: "active",
-                teamsProgress: [
-                    { name: "Equip 1 · Presseguers", groupNum: 1, stage: 4, updatedAt: "Fa 1 min" },
-                    { name: "Equip 2 · Pereres Lleida", groupNum: 2, stage: 3, updatedAt: "Fa 2 min" },
-                    { name: "Equip 3 · Canal d'Urgell", groupNum: 3, stage: 2, updatedAt: "Fa 4 min" },
-                    { name: "Equip 4 · Aiguabarreig", groupNum: 4, stage: 2, updatedAt: "Fa 5 min" },
-                    { name: "Equip 5 · Horta Verda", groupNum: 5, stage: 1, updatedAt: "Fa 8 min" }
-                ]
-            },
-            {
-                id: "ev-2",
-                code: "AITONA26",
-                school: "Escola Francesc Feliu",
-                town: "Aitona",
-                teacher: "Jordi Soler",
-                grade: "6è Primària",
-                studentsCount: 24,
-                date: "2026-12-11",
-                status: "active",
-                teamsProgress: [
-                    { name: "Equip 1 · Floració", groupNum: 1, stage: 3, updatedAt: "Fa 1 min" },
-                    { name: "Equip 2 · Segre Sud", groupNum: 2, stage: 3, updatedAt: "Fa 3 min" },
-                    { name: "Equip 3 · Fruiters", groupNum: 3, stage: 1, updatedAt: "Fa 6 min" }
-                ]
-            },
-            {
-                id: "ev-3",
-                code: "TORRES27",
-                school: "Escola Ramon Perelló",
-                town: "Torres de Segre",
-                teacher: "Anna Vila",
-                grade: "6è Primària",
-                studentsCount: 22,
-                date: "2026-12-18",
-                status: "future",
-                teamsProgress: []
-            },
-            {
-                id: "ev-4",
-                code: "TORREF25",
-                school: "Escola La Coma",
-                town: "Torrefarrera",
-                teacher: "Pau Roca",
-                grade: "6è Primària",
-                studentsCount: 28,
-                date: "2026-11-20",
-                status: "past",
-                teamsProgress: [
-                    { name: "Equip 1", groupNum: 1, stage: 4, updatedAt: "Completat" },
-                    { name: "Equip 2", groupNum: 2, stage: 4, updatedAt: "Completat" },
-                    { name: "Equip 3", groupNum: 3, stage: 4, updatedAt: "Completat" },
-                    { name: "Equip 4", groupNum: 4, stage: 3, updatedAt: "Finalitzat" }
-                ]
-            }
-        ];
+        let eventsData = JSON.parse(localStorage.getItem('segria_events_data') || '[]');
+
+        function persistPlatformState() {
+            localStorage.setItem('segria_pending_teachers', JSON.stringify(pendingTeacherRequests));
+            localStorage.setItem('segria_registered_teachers', JSON.stringify(registeredTeachers));
+            localStorage.setItem('segria_events_data', JSON.stringify(eventsData));
+            localStorage.setItem('segria_gsheets_csv_url', googleSheetsCsvUrl);
+        }
 
         let currentUser = null;
         let selectedTeacherEventId = null;
-        let selectedAdminEventId = "ev-1";
+        let selectedAdminEventId = null;
         let currentAdminFilter = "all";
         let timerInterval = null;
         let remainingSeconds = 60 * 60;
@@ -686,6 +649,8 @@
                 sessionControls.classList.add('hidden');
                 sessionControls.classList.remove('flex');
                 stopTimer();
+                stopAutoSync();
+                renderLandingImpactKpis();
                 renderComarcaMap('landing-comarca-map');
             } else {
                 sessionControls.classList.remove('hidden');
@@ -693,6 +658,160 @@
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             refreshIcons();
+        }
+
+        function computeParticipationStats() {
+            const uniqueSchools = new Set(eventsData.map(e => e.school.trim().toLowerCase()).filter(Boolean));
+            const uniqueTownsMap = new Map();
+            let totalStudents = 0;
+            let totalTeams = 0;
+
+            eventsData.forEach(ev => {
+                totalStudents += Number(ev.studentsCount) || 0;
+                totalTeams += Array.isArray(ev.teamsProgress) ? ev.teamsProgress.length : 0;
+                const cleanTown = (ev.town || "").trim();
+                if (cleanTown) {
+                    const key = cleanTown.toLowerCase();
+                    if (!uniqueTownsMap.has(key)) {
+                        uniqueTownsMap.set(key, { name: cleanTown, events: 0, students: 0 });
+                    }
+                    const entry = uniqueTownsMap.get(key);
+                    entry.events += 1;
+                    entry.students += Number(ev.studentsCount) || 0;
+                }
+            });
+
+            return {
+                eventsCount: eventsData.length,
+                schoolsCount: uniqueSchools.size,
+                townsCount: uniqueTownsMap.size,
+                townsList: Array.from(uniqueTownsMap.values()).sort((a, b) => b.students - a.students),
+                totalStudents,
+                totalTeams
+            };
+        }
+
+        function renderLandingImpactKpis() {
+            const container = document.getElementById('landing-kpis-bar');
+            if (!container) return;
+            const stats = computeParticipationStats();
+            container.innerHTML = `
+                <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3 text-center">
+                    <div class="font-display text-2xl font-bold text-emerald-700">${stats.schoolsCount}</div>
+                    <div class="text-[11px] font-bold text-slate-600">Centres Participants</div>
+                </div>
+                <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3 text-center">
+                    <div class="font-display text-2xl font-bold text-blue-700">${stats.townsCount}</div>
+                    <div class="text-[11px] font-bold text-slate-600">Municipis del Segrià</div>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3 text-center">
+                    <div class="font-display text-2xl font-bold text-amber-700">${stats.totalStudents}</div>
+                    <div class="text-[11px] font-bold text-slate-600">Alumnes Participants</div>
+                </div>
+                <div class="bg-purple-50/80 border border-purple-200 rounded-2xl p-3 text-center">
+                    <div class="font-display text-2xl font-bold text-purple-700">${stats.eventsCount}</div>
+                    <div class="text-[11px] font-bold text-slate-600">Microbitades Realitzades</div>
+                </div>
+            `;
+        }
+
+        function renderAdminImpactMetrics() {
+            const container = document.getElementById('admin-impact-metrics');
+            if (!container) return;
+            const stats = computeParticipationStats();
+
+            const townsBadges = stats.townsList.length === 0
+                ? `<span class="text-xs text-slate-400">Encara no hi ha municipis registrats.</span>`
+                : stats.townsList.map(t => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">
+                        <span>${t.name}</span>
+                        <span class="px-1.5 py-0.2 rounded-md bg-white text-purple-700 font-bold text-[10px]">${t.students} alum.</span>
+                    </span>
+                `).join('');
+
+            container.innerHTML = `
+                <div class="bg-white rounded-3xl p-5 border-2 border-purple-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-purple-600"></i>
+                                <span>Dades de Participació · Memòria Mentoria 4.0</span>
+                            </h3>
+                            <p class="text-xs text-slate-500">Recompte automàtic de centres, municipis i alumnat participant a la comarca.</p>
+                        </div>
+                        <button onclick="exportParticipationCsv()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Exportar Informe CSV</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-emerald-800">Centres Educatius</div>
+                            <div class="font-display text-3xl font-bold text-emerald-700 mt-1">${stats.schoolsCount}</div>
+                            <div class="text-[11px] text-emerald-700/80 mt-0.5">Centres únics participants</div>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-blue-800">Municipis del Segrià</div>
+                            <div class="font-display text-3xl font-bold text-blue-700 mt-1">${stats.townsCount}</div>
+                            <div class="text-[11px] text-blue-700/80 mt-0.5">Localitats amb activitat</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-amber-800">Alumnes Participants</div>
+                            <div class="font-display text-3xl font-bold text-amber-700 mt-1">${stats.totalStudents}</div>
+                            <div class="text-[11px] text-amber-700/80 mt-0.5">En ${stats.totalTeams} equips connectats</div>
+                        </div>
+                        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-purple-800">Sessions / Esdeveniments</div>
+                            <div class="font-display text-3xl font-bold text-purple-700 mt-1">${stats.eventsCount}</div>
+                            <div class="text-[11px] text-purple-700/80 mt-0.5">Docents autoritzats: ${registeredTeachers.length}</div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 border-t border-slate-100">
+                        <div class="text-[11px] font-bold uppercase text-slate-400 mb-2">Desglossament per Municipi:</div>
+                        <div class="flex flex-wrap gap-1.5">${townsBadges}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exportParticipationCsv() {
+            const stats = computeParticipationStats();
+            const rows = [
+                ["RESUM PARTICIPACIÓ MENTORIA 4.0 SEGRIÀ", ""],
+                ["Centres Participants", stats.schoolsCount],
+                ["Municipis Representats", stats.townsCount],
+                ["Total Alumnes Participants", stats.totalStudents],
+                ["Total Esdeveniments", stats.eventsCount],
+                ["", ""],
+                ["Codi", "Centre Educatiu", "Municipi", "Docent", "Curs", "Alumnes", "Data", "Estat"]
+            ];
+
+            eventsData.forEach(ev => {
+                rows.push([
+                    ev.code,
+                    `"${ev.school.replaceAll('"', '""')}"`,
+                    `"${ev.town.replaceAll('"', '""')}"`,
+                    `"${ev.teacher.replaceAll('"', '""')}"`,
+                    `"${ev.grade}"`,
+                    ev.studentsCount,
+                    ev.date,
+                    ev.status
+                ]);
+            });
+
+            const csvContent = "\uFEFF" + rows.map(r => r.join(";")).join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `participacio_microbitada_segria_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast("Informe de participació descarregat en CSV!", "success");
         }
 
         function refreshIcons() {
@@ -705,27 +824,29 @@
             const container = document.getElementById(containerId);
             if (!container) return;
 
-            const markersSvg = eventsData.map(ev => {
-                const coords = SEGRIA_COORDINATES[ev.town] || { x: 220, y: 190 };
-                let fill = "#2563eb";
-                let pulse = "";
-                if (ev.status === "active") {
-                    fill = "#10b981";
-                    pulse = `<circle cx="${coords.x}" cy="${coords.y}" r="13" fill="#10b981" opacity="0.35">
-                                <animate attributeName="r" from="7" to="17" dur="1.6s" repeatCount="indefinite"/>
-                                <animate attributeName="opacity" from="0.6" to="0" dur="1.6s" repeatCount="indefinite"/>
-                             </circle>`;
-                } else if (ev.status === "past") {
-                    fill = "#9333ea";
-                }
-                return `
-                    <g class="cursor-pointer" onclick="showToast('${ev.school} (${ev.town}) · Codi: ${ev.code}', 'info')">
-                        ${pulse}
-                        <circle cx="${coords.x}" cy="${coords.y}" r="6.5" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
-                        <text x="${coords.x}" y="${coords.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${ev.town}</text>
-                    </g>
-                `;
-            }).join('');
+            const markersSvg = eventsData.length === 0
+                ? `<text x="210" y="185" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Encara no hi ha esdeveniments programats</text>`
+                : eventsData.map(ev => {
+                    const coords = SEGRIA_COORDINATES[ev.town] || { x: 220, y: 190 };
+                    let fill = "#2563eb";
+                    let pulse = "";
+                    if (ev.status === "active") {
+                        fill = "#10b981";
+                        pulse = `<circle cx="${coords.x}" cy="${coords.y}" r="13" fill="#10b981" opacity="0.35">
+                                    <animate attributeName="r" from="7" to="17" dur="1.6s" repeatCount="indefinite"/>
+                                    <animate attributeName="opacity" from="0.6" to="0" dur="1.6s" repeatCount="indefinite"/>
+                                 </circle>`;
+                    } else if (ev.status === "past") {
+                        fill = "#9333ea";
+                    }
+                    return `
+                        <g class="cursor-pointer" onclick="showToast('${ev.school} (${ev.town}) · Codi: ${ev.code}', 'info')">
+                            ${pulse}
+                            <circle cx="${coords.x}" cy="${coords.y}" r="6.5" fill="${fill}" stroke="#ffffff" stroke-width="2"/>
+                            <text x="${coords.x}" y="${coords.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${ev.town}</text>
+                        </g>
+                    `;
+                }).join('');
 
             container.innerHTML = `
                 <svg viewBox="0 0 420 350" class="w-full h-56 sm:h-64 rounded-2xl bg-gradient-to-br from-emerald-50 via-lime-50 to-sky-50 border border-emerald-200">
@@ -1024,11 +1145,12 @@
             }
 
             const matchedTeacher = registeredTeachers.find(
-                t => t.name.toLowerCase() === teacherName.toLowerCase() && t.password === password
+                t => (t.name.toLowerCase() === teacherName.toLowerCase() || (t.username && t.username.toLowerCase() === teacherName.toLowerCase()))
+                     && t.password.trim() === password
             );
 
             if (!matchedTeacher) {
-                showToast("Usuari o contrasenya docent incorrectes (Demo: Marta Puig / docent2026).", "error");
+                showToast("Usuari o contrasenya docent incorrectes o pendents d'aprovació.", "error");
                 return;
             }
 
@@ -1150,6 +1272,7 @@
             };
 
             eventsData.unshift(newEvent);
+            persistPlatformState();
             selectedTeacherEventId = newEvent.id;
             renderTeacherDashboard();
             showToast(`Esdeveniment creat! Codi d'accés per a l'alumnat: ${code}`, "success");
@@ -1186,14 +1309,49 @@
 
             renderAdminDashboard();
             switchView('view-admin');
+            startAutoSync();
             showToast("Sessió iniciada com a Administrador 4.0 del Segrià.", "success");
         }
 
+        function startAutoSync() {
+            stopAutoSync();
+            updateAutoSyncPill();
+            if (googleSheetsCsvUrl) {
+                runSilentGoogleSheetsSync(true);
+            }
+            autoSyncInterval = setInterval(() => {
+                if (currentUser?.role === 'admin' && googleSheetsCsvUrl) {
+                    runSilentGoogleSheetsSync(false);
+                }
+            }, 30000);
+        }
+
+        function stopAutoSync() {
+            if (autoSyncInterval) {
+                clearInterval(autoSyncInterval);
+                autoSyncInterval = null;
+            }
+        }
+
+        function updateAutoSyncPill() {
+            const pill = document.getElementById('auto-sync-status-pill');
+            if (!pill) return;
+            if (googleSheetsCsvUrl) {
+                pill.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 flex items-center gap-1";
+                pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Auto-Sync actiu (cada 30s)`;
+            } else {
+                pill.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600";
+                pill.textContent = "Sync CSV no vinculat";
+            }
+        }
+
         function renderAdminDashboard() {
+            renderAdminImpactMetrics();
             renderComarcaMap('admin-comarca-map');
             renderAdminEventsList();
             renderAdminChallengesEditor();
             renderAdminTeachersList();
+            updateAutoSyncPill();
             refreshIcons();
         }
 
@@ -1212,69 +1370,294 @@
             Object.keys(panels).forEach(k => {
                 if (panels[k]) panels[k].classList.toggle('hidden', k !== tab);
                 if (tabs[k]) {
-                    tabs[k].className = k === tab
+                    const base = k === tab
                         ? "pb-3 text-sm font-bold border-b-2 border-purple-600 text-purple-700 transition"
                         : "pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition";
+                    tabs[k].className = k === 'teachers' ? `${base} flex items-center gap-1.5` : base;
                 }
             });
             refreshIcons();
         }
 
         function renderAdminTeachersList() {
+            const badge = document.getElementById('pending-requests-badge');
+            if (badge) {
+                if (pendingTeacherRequests.length > 0) {
+                    badge.textContent = pendingTeacherRequests.length;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            const pendingContainer = document.getElementById('admin-pending-teachers-list');
+            if (pendingContainer) {
+                if (pendingTeacherRequests.length === 0) {
+                    pendingContainer.innerHTML = `
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
+                            ${googleSheetsCsvUrl
+                                ? "Auto-Sync connectat al teu Google Sheets. Quan entri una resposta nova al formulari, apareixerà aquí automàticament."
+                                : "Vincula una sola vegada l'enllaç CSV del Google Sheets a <strong>«Configurar Auto-Sync Sheets»</strong> perquè les noves respostes apareguin aquí soles."}
+                        </div>
+                    `;
+                } else {
+                    pendingContainer.innerHTML = pendingTeacherRequests.map(req => `
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-300">
+                            <div>
+                                <div class="font-bold text-sm text-slate-900">${req.name} ${req.username && req.username !== req.name ? `<span class="text-xs font-mono text-blue-700">(@${req.username})</span>` : ''}</div>
+                                <div class="text-xs text-slate-600">
+                                    ${req.school}
+                                    ${req.password ? ` · Clau sol·licitada: <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono text-amber-900 font-bold">${req.password}</code>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="approvePendingTeacher('${req.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                                    Aprovar Accés
+                                </button>
+                                <button onclick="dismissPendingTeacher('${req.id}')" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs transition">
+                                    Descartar
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
             const container = document.getElementById('admin-teachers-list');
             if (!container) return;
+
+            if (registeredTeachers.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 py-3">Encara no hi ha cap docent autoritzat.</p>`;
+                return;
+            }
 
             container.innerHTML = registeredTeachers.map(t => `
                 <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
                     <div>
-                        <div class="font-bold text-sm text-slate-900">${t.name}</div>
+                        <div class="font-bold text-sm text-slate-900">${t.name} ${t.username && t.username !== t.name ? `<span class="text-xs font-mono text-blue-700">(@${t.username})</span>` : ''}</div>
                         <div class="text-xs text-slate-500">${t.school} · Contrasenya: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-purple-700">${t.password}</code></div>
                     </div>
-                    <button onclick="deleteRegisteredTeacher('${t.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
-                        Revocar Accés
-                    </button>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openEditTeacherModal('${t.id}')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition">
+                            Editar
+                        </button>
+                        <button onclick="deleteRegisteredTeacher('${t.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+                            Revocar Accés
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
 
-        function handleAdminCreateTeacher(e) {
-            e.preventDefault();
-            const name = document.getElementById('new-teacher-name').value.trim();
-            const school = document.getElementById('new-teacher-school').value.trim();
-            const password = document.getElementById('new-teacher-pass').value.trim();
+        function approvePendingTeacher(reqId) {
+            const idx = pendingTeacherRequests.findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+            const req = pendingTeacherRequests[idx];
+            const finalPassword = (req.password || "").trim() || `segria${Math.floor(100 + Math.random() * 899)}`;
 
             registeredTeachers.push({
                 id: `t-${Date.now()}`,
-                name,
-                school,
-                password,
+                name: req.name,
+                username: req.username || req.name,
+                school: req.school,
+                password: finalPassword,
                 active: true
             });
-
-            e.target.reset();
+            pendingTeacherRequests.splice(idx, 1);
+            persistPlatformState();
             renderAdminTeachersList();
-            showToast(`Usuari docent ${name} creat correctament.`, "success");
+            showToast(`Docent ${req.name} aprovat! Usuari: ${req.username || req.name} · Clau: ${finalPassword}`, "success");
         }
 
-        function deleteRegisteredTeacher(teacherId) {
-            const idx = registeredTeachers.findIndex(t => t.id === teacherId);
-            if (idx !== -1) {
-                const name = registeredTeachers[idx].name;
-                registeredTeachers.splice(idx, 1);
-                renderAdminTeachersList();
-                showToast(`Accés de ${name} eliminat.`, "info");
+        function openEditTeacherModal(teacherId) {
+            const t = registeredTeachers.find(item => item.id === teacherId);
+            if (!t) return;
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="user-cog" class="w-5 h-5 text-blue-600"></i> <span>Editar Credencials del Docent</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <form onsubmit="saveEditedTeacher(event, '${t.id}')" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nom i Cognoms *</label>
+                        <input type="text" id="edit-t-name" value="${t.name}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nom d'Usuari d'Accés *</label>
+                        <input type="text" id="edit-t-username" value="${t.username || t.name}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Centre Educatiu *</label>
+                        <input type="text" id="edit-t-school" value="${t.school}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Contrasenya *</label>
+                        <input type="text" id="edit-t-pass" value="${t.password}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs">Desar Credencials</button>
+                    </div>
+                </form>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function saveEditedTeacher(e, teacherId) {
+            e.preventDefault();
+            const t = registeredTeachers.find(item => item.id === teacherId);
+            if (!t) return;
+            t.name = document.getElementById('edit-t-name').value.trim();
+            t.username = document.getElementById('edit-t-username').value.trim();
+            t.school = document.getElementById('edit-t-school').value.trim();
+            t.password = document.getElementById('edit-t-pass').value.trim();
+            persistPlatformState();
+            closeModal();
+            renderAdminTeachersList();
+            showToast("Credencials del docent actualitzades!", "success");
+        }
+
+        function dismissPendingTeacher(reqId) {
+            pendingTeacherRequests = pendingTeacherRequests.filter(r => r.id !== reqId);
+            persistPlatformState();
+            renderAdminTeachersList();
+            showToast("Sol·licitud descartada.", "info");
+        }
+
+        function clearAllPendingTeachers() {
+            pendingTeacherRequests = [];
+            persistPlatformState();
+            renderAdminTeachersList();
+            showToast("Llista de sol·licituds pendents netejada!", "info");
+        }
+
+        function isGarbageCsvText(text) {
+            const sample = text.slice(0, 2000).toLowerCase();
+            return (
+                sample.includes('<!doctype') ||
+                sample.includes('<html') ||
+                sample.includes('<script') ||
+                sample.includes('function(') ||
+                sample.includes('window.') ||
+                sample.includes('accounts.google.com')
+            );
+        }
+
+        function normalizeGoogleSheetsCsvUrl(rawUrl) {
+            let url = rawUrl.trim();
+            if (url.includes('/pubhtml')) {
+                url = url.replace('/pubhtml', '/pub?output=csv');
+            } else if (url.includes('/pub') && !url.includes('output=csv')) {
+                url += (url.includes('?') ? '&' : '?') + 'output=csv';
+            } else if (url.includes('/edit')) {
+                url = url.replace(/\/edit.*$/, '/export?format=csv');
+            }
+            return url;
+        }
+
+        async function runSilentGoogleSheetsSync(notifyEvenIfZero = false) {
+            if (!googleSheetsCsvUrl) return false;
+            try {
+                const normalizedUrl = normalizeGoogleSheetsCsvUrl(googleSheetsCsvUrl);
+                const separator = normalizedUrl.includes('?') ? '&' : '?';
+                const bustUrl = `${normalizedUrl}${separator}_t=${Date.now()}`;
+                const response = await fetch(bustUrl);
+                if (!response.ok) throw new Error("Error HTTP");
+                const csvText = await response.text();
+
+                // Bloqueja qualsevol resposta que sigui HTML/JS de Google (full privat o /edit sense publicar)
+                if (isGarbageCsvText(csvText)) {
+                    throw new Error("NOT_CSV");
+                }
+
+                const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
+                if (lines.length < 2) return true;
+
+                const headers = parseCsvRow(lines[0]).map(h => h.toLowerCase());
+                const idxName = headers.findIndex(h => h.includes('nom') && !h.includes('usuari') && !h.includes('centre'));
+                const idxUser = headers.findIndex(h => h.includes('usuari') || h.includes('correu') || h.includes('mail'));
+                const idxSchool = headers.findIndex(h => h.includes('centre') || h.includes('escola') || h.includes('institut'));
+                const idxPass = headers.findIndex(h => h.includes('contrasenya') || h.includes('clau') || h.includes('password'));
+
+                let added = 0;
+
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCsvRow(lines[i]);
+                    const name = (idxName !== -1 ? cols[idxName] : cols[1]) || cols[0];
+                    const username = (idxUser !== -1 ? cols[idxUser] : "") || name;
+                    const school = (idxSchool !== -1 ? cols[idxSchool] : (cols.length >= 4 ? cols[2] : "")) || "Centre Educatiu del Segrià";
+                    const requestedPassword = idxPass !== -1 ? cols[idxPass] : (cols[cols.length - 1] || "");
+
+                    if (!name || name.length > 80 || /[{};<>()=]/.test(name)) continue;
+
+                    const alreadyExists = registeredTeachers.some(t => t.name.toLowerCase() === name.toLowerCase() || (t.username && t.username.toLowerCase() === username.toLowerCase())) ||
+                                          pendingTeacherRequests.some(r => r.name.toLowerCase() === name.toLowerCase());
+                    if (!alreadyExists) {
+                        pendingTeacherRequests.push({
+                            id: `req-${Date.now()}-${i}`,
+                            name,
+                            username,
+                            school,
+                            password: requestedPassword
+                        });
+                        added++;
+                    }
+                }
+
+                if (added > 0) {
+                    persistPlatformState();
+                    renderAdminTeachersList();
+                    showToast(`Nova sol·licitud detectada automàticament (${added} pendent/s d'aprovar)!`, "success");
+                } else if (notifyEvenIfZero) {
+                    renderAdminTeachersList();
+                }
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function syncFromGoogleSheetsCsv(e) {
+            e.preventDefault();
+            const rawUrl = document.getElementById('gsheets-csv-input').value.trim();
+            if (!rawUrl) return;
+            const cleanUrl = normalizeGoogleSheetsCsvUrl(rawUrl);
+            googleSheetsCsvUrl = cleanUrl;
+            persistPlatformState();
+            updateAutoSyncPill();
+
+            const ok = await runSilentGoogleSheetsSync(true);
+            if (ok) {
+                closeModal();
+                showToast("Sincronització automàtica activada i vinculada al Google Sheets!", "success");
+            } else {
+                googleSheetsCsvUrl = "";
+                persistPlatformState();
+                updateAutoSyncPill();
+                showToast("El full encara és privat! Al Google Sheets ves a: Fitxer > Comparteix > Publica al web > tria format CSV.", "error");
             }
         }
 
         function openGoogleFormConfigModal() {
-            document.getElementById('modal-title').innerHTML = `<i data-lucide="link" class="w-5 h-5 text-blue-600"></i> <span>Enllaç del Formulari de Google (Inscripció Docents)</span>`;
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="external-link" class="w-5 h-5 text-blue-600"></i> <span>Configurar Enllaç del Formulari de Google</span>`;
             document.getElementById('modal-body').innerHTML = `
-                <form onsubmit="saveGoogleFormUrl(event)" class="space-y-3">
-                    <p class="text-xs text-slate-600">Enganxa aquí l'adreça URL del vostre Formulari de Google perquè els docents s'hi puguin inscriure des de la portada:</p>
-                    <input type="url" id="google-form-url-input" value="${googleFormRegistrationUrl}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono">
-                    <div class="flex justify-end gap-2">
-                        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold text-xs">Desar Enllaç</button>
+                <form onsubmit="saveGoogleFormUrl(event)" class="space-y-4">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Aquest és l'enllaç públic del teu <strong>Google Forms</strong> que s'obre quan un docent nou fa clic a <em>«Nou docent? Inscriu-te al Formulari Oficial»</em>:
+                    </p>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">URL del Formulari de Google *</label>
+                        <input type="url" id="google-form-url-input" value="${googleFormRegistrationUrl}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                        <a href="${googleFormRegistrationUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition inline-flex items-center gap-1.5">
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            <span>Provar Formulari</span>
+                        </a>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs">Desar Enllaç</button>
+                        </div>
                     </div>
                 </form>
             `;
@@ -1286,9 +1669,83 @@
 
         function saveGoogleFormUrl(e) {
             e.preventDefault();
-            googleFormRegistrationUrl = document.getElementById('google-form-url-input').value.trim();
+            const newUrl = document.getElementById('google-form-url-input').value.trim();
+            if (!newUrl) return;
+            googleFormRegistrationUrl = newUrl;
+            const landingLink = document.querySelector('#view-landing a[href*="docs.google.com/forms"]');
+            if (landingLink) landingLink.href = newUrl;
             closeModal();
             showToast("Enllaç del Formulari de Google actualitzat!", "success");
+        }
+
+        function openGoogleSyncModal() {
+            document.getElementById('modal-title').innerHTML = `<i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-600"></i> <span>Configurar Auto-Sync amb Google Sheets (CSV)</span>`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950 space-y-1.5">
+                        <div class="font-bold">Com obtenir l'enllaç CSV del teu Google Sheets d'XTEC:</div>
+                        <ol class="list-decimal pl-4 space-y-1">
+                            <li>Obre el full de càlcul vinculat al teu Formulari de Google.</li>
+                            <li>Ves a <strong>Fitxer &gt; Comparteix &gt; Publica al web</strong>.</li>
+                            <li>Tria el full de respostes i selecciona format <strong>Valors separats per comes (.csv)</strong>.</li>
+                            <li>Fes clic a <strong>Publica</strong>, copia l'enllaç i enganxa'l aquí sota.</li>
+                        </ol>
+                    </div>
+
+                    <form onsubmit="syncFromGoogleSheetsCsv(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Enllaç CSV publicat del Google Sheets *</label>
+                            <input type="url" id="gsheets-csv-input" value="${googleSheetsCsvUrl}" required placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            ${googleSheetsCsvUrl ? `
+                                <button type="button" onclick="unlinkGoogleSheetsCsv()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">
+                                    Desvincular CSV
+                                </button>
+                            ` : '<div></div>'}
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Cancel·lar</button>
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                    <span>Desar i Sincronitzar Ara</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            `;
+            const modal = document.getElementById('info-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function unlinkGoogleSheetsCsv() {
+            googleSheetsCsvUrl = "";
+            persistPlatformState();
+            updateAutoSyncPill();
+            renderAdminTeachersList();
+            closeModal();
+            showToast("Sincronització CSV desvinculada.", "info");
+        }
+
+        function parseCsvRow(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current.trim());
+            return result;
         }
 
         function filterAdminEvents(filter) {
@@ -1311,6 +1768,13 @@
             const filtered = currentAdminFilter === 'all'
                 ? eventsData
                 : eventsData.filter(ev => ev.status === currentAdminFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="md:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 text-center text-xs text-slate-500">No hi ha cap esdeveniment en aquesta categoria encara.</div>`;
+                const chartEl = document.getElementById('admin-live-chart');
+                if (chartEl) chartEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Sense esdeveniments seleccionats.</p>`;
+                return;
+            }
 
             const statusConfig = {
                 active: { label: "En Curs Ara", badge: "bg-emerald-100 text-emerald-800" },
@@ -1427,6 +1891,7 @@
             ev.date = document.getElementById('edit-ev-date').value;
             ev.status = document.getElementById('edit-ev-status').value;
 
+            persistPlatformState();
             closeModal();
             renderAdminDashboard();
             showToast("Esdeveniment actualitzat correctament.", "success");
@@ -1459,6 +1924,7 @@
                 if (selectedAdminEventId === eventId) {
                     selectedAdminEventId = eventsData[0]?.id || null;
                 }
+                persistPlatformState();
                 closeModal();
                 renderAdminDashboard();
                 showToast("Esdeveniment eliminat.", "info");
@@ -1660,13 +2126,9 @@
                                 </div>
                             </div>
 
-                            <!-- Suport gràfic amb blocs MakeCode -->
                             ${renderVisualMakeCodeBlocks(ch.id)}
-
-                            <!-- Visor incrustat MakeCode desplegable -->
                             <div id="embed-sol-${ch.id}" class="hidden"></div>
 
-                            <!-- Explicació en llenguatge natural / pseudocodi -->
                             <details class="group">
                                 <summary class="text-[11px] font-bold text-slate-500 cursor-pointer hover:text-slate-800 select-none">
                                     Veure explicació pas a pas en llenguatge natural
@@ -1794,7 +2256,14 @@ radio.onReceivedString(function (receivedString) {
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            // Neteja automàtica de possibles residus HTML en sol·licituds antigues
+            pendingTeacherRequests = pendingTeacherRequests.filter(
+                r => r && r.name && r.name.length < 80 && !/[{};<>()=]/.test(r.name)
+            );
+            persistPlatformState();
+
             updateSelectedGroupPreview();
+            renderLandingImpactKpis();
             renderComarcaMap('landing-comarca-map');
             refreshIcons();
         });
